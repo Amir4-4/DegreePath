@@ -27,6 +27,7 @@ function getDb() {
   db.exec('PRAGMA foreign_keys = ON;');
   initSchema(db);
   seedIfEmpty(db);
+  ensureCatalogOfferingsIntegrity(db);
   dbInstance = db;
   return db;
 }
@@ -322,7 +323,9 @@ function seedIfEmpty(db) {
     ['CSE361', 'Machine Learning',                'Supervised and unsupervised learning, neural networks',    3, 'CSE'],
     ['CSE401', 'Senior Graduation Project I',     'System specification, architecture design, and prototype', 3, 'CSE'],
     ['CSE402', 'Senior Graduation Project II',    'Full implementation, verification, and thesis defense',    3, 'CSE'],
-    ['CSE375', 'Cloud Security & DevSecOps',      'Container security, IAM, and CI/CD pipelines (unused elective)', 3, 'CSE']
+    ['CSE375', 'Cloud Security & DevSecOps',      'Container security, IAM, and CI/CD pipelines',             3, 'CSE'],
+    ['CSE380', 'Mobile Application Engineering',  'Cross-platform mobile architecture and offline sync',      3, 'CSE'],
+    ['CSE415', 'Deep Learning Architectures',     'Transformers, CNNs, and representation learning',          3, 'CSE']
   ];
   const insCourse = db.prepare('INSERT INTO d3_courses (code, name, description, credits, department) VALUES (?, ?, ?, ?, ?)');
   for (const c of courses) insCourse.run(...c);
@@ -341,6 +344,9 @@ function seedIfEmpty(db) {
     ['CSE341', 'CSE211'],
     ['CSE341', 'CSE251'],
     ['CSE361', 'CSE305'],
+    ['CSE375', 'CSE261'],
+    ['CSE380', 'CSE251'],
+    ['CSE415', 'CSE361'],
     ['CSE401', 'CSE251'],
     ['CSE401', 'CSE301'],
     ['CSE402', 'CSE401']
@@ -380,7 +386,7 @@ function seedIfEmpty(db) {
     INSERT INTO d4_sections (section_id, course_code, semester_id, section_num, schedule, instructor, capacity, enrolled)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
   `);
-  const activeCourseCodes = courses.slice(0, 15).map(c => c[0]);
+  const activeCourseCodes = courses.map(c => c[0]);
   const schedules = ['Sun/Tue 09:00-10:30', 'Sun/Tue 11:00-12:30', 'Mon/Wed 10:00-11:30', 'Mon/Wed 13:00-14:30'];
   const profs = ['Dr. Tarek Mansour', 'Dr. Heba Saleh', 'Dr. Karim Nabil', 'Dr. Nadia Fouad'];
 
@@ -495,6 +501,36 @@ function seedIfEmpty(db) {
     'sara.delayed@aiu.edu.eg',
     now
   );
+}
+
+/**
+ * Ensures existing SQLite databases on disk also have elective courses, prerequisites,
+ * and future semester offerings populated so ADD_COURSE works on pre-existing DB files.
+ */
+function ensureCatalogOfferingsIntegrity(db) {
+  const extraCourses = [
+    ['CSE375', 'Cloud Security & DevSecOps',     'Container security, IAM, and CI/CD pipelines',        3, 'CSE'],
+    ['CSE380', 'Mobile Application Engineering', 'Cross-platform mobile architecture and offline sync', 3, 'CSE'],
+    ['CSE415', 'Deep Learning Architectures',    'Transformers, CNNs, and representation learning',     3, 'CSE']
+  ];
+  const insCourse = db.prepare('INSERT OR IGNORE INTO d3_courses (code, name, description, credits, department) VALUES (?, ?, ?, ?, ?)');
+  for (const c of extraCourses) insCourse.run(...c);
+
+  const extraPrereqs = [
+    ['CSE375', 'CSE261'],
+    ['CSE380', 'CSE251'],
+    ['CSE415', 'CSE361']
+  ];
+  const insPrereq = db.prepare('INSERT OR IGNORE INTO d3_prerequisites (course_code, required_code) VALUES (?, ?)');
+  for (const p of extraPrereqs) insPrereq.run(...p);
+
+  const futureTerms = db.prepare('SELECT semester_id FROM d10_semesters WHERE term_order > 3').all().map(r => r.semester_id);
+  const insOff = db.prepare('INSERT OR IGNORE INTO d4_offerings (course_code, semester_id) VALUES (?, ?)');
+  for (const term of futureTerms) {
+    for (const [code] of extraCourses) {
+      insOff.run(code, term);
+    }
+  }
 }
 
 module.exports = { getDb, hashPassword, verifyPassword, DB_PATH };

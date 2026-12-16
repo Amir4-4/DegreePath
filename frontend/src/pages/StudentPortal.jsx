@@ -50,12 +50,12 @@ export default function StudentPortal({ user, onLogout }) {
   // What-If Scenario state
   const [scnInput, setScnInput] = useState({
     changeType: 'RETAKE_COURSE',
-    creditLoad: 15,
+    creditLoad: 12,
     addCourse: 'CSE375',
     retakeCourse: 'CSE201',
-    newTrack: 'Software Systems'
+    newTrack: 'AI & Data Science'
   });
-  const [scnName, setScnName] = useState('Fast Recovery Scenario');
+  const [scnName, setScnName] = useState('Retake CSE201');
   const [scnResult, setScnResult] = useState(null);
   const [selectedScnIds, setSelectedScnIds] = useState([]);
   const [cmpPriority, setCmpPriority] = useState('EARLIEST_GRADUATION');
@@ -92,6 +92,24 @@ export default function StudentPortal({ user, onLogout }) {
       setGradInfo(grad);
       setScenarios(scns);
       setInbox(inb);
+
+      // Keep scenario selectors aligned with the student's actual eligible courses & opposite track
+      const passedCodes = new Set(recs.filter(r => r.grade !== 'F').map(r => r.course_code));
+      const remainingCodes = new Set((prog?.remainingRequirements || []).map(r => r.code));
+      const eligibleAdds = cat.filter(c => !passedCodes.has(c.code) && !remainingCodes.has(c.code));
+      const sortedRetakes = [...recs].sort((a, b) => (a.grade === 'F' ? -1 : 1) - (b.grade === 'F' ? -1 : 1));
+      const altTrack = prof.track === 'Software Systems' ? 'AI & Data Science' : 'Software Systems';
+
+      setScnInput(prev => ({
+        ...prev,
+        retakeCourse: sortedRetakes.some(r => r.course_code === prev.retakeCourse)
+          ? prev.retakeCourse
+          : (sortedRetakes[0]?.course_code || ''),
+        addCourse: eligibleAdds.some(c => c.code === prev.addCourse)
+          ? prev.addCourse
+          : (eligibleAdds[0]?.code || ''),
+        newTrack: prev.newTrack || altTrack
+      }));
     } catch (e) {
       notify(e.message, true);
     }
@@ -106,6 +124,52 @@ export default function StudentPortal({ user, onLogout }) {
   }, [offeringsTerm]);
 
   const unreadCount = inbox.filter(n => n.unread).length;
+
+  const passedCourseSet = new Set(records.filter(r => r.grade !== 'F').map(r => r.course_code));
+  const remainingReqSet = new Set((progress?.remainingRequirements || []).map(r => r.code));
+  const retakableCourses = [...records].sort((a, b) => {
+    if ((a.grade === 'F') !== (b.grade === 'F')) return a.grade === 'F' ? -1 : 1;
+    return a.course_code.localeCompare(b.course_code);
+  });
+  const addableCourses = catalog.filter(c => !passedCourseSet.has(c.code) && !remainingReqSet.has(c.code));
+
+  const buildScenarioPayload = (inputObj = scnInput) => {
+    const payload = {
+      changeType: inputObj.changeType,
+      creditLoad: Number(inputObj.creditLoad)
+    };
+    if (inputObj.changeType === 'RETAKE_COURSE') payload.retakeCourse = inputObj.retakeCourse;
+    if (inputObj.changeType === 'ADD_COURSE') payload.addCourse = inputObj.addCourse;
+    if (inputObj.changeType === 'CHANGE_TRACK') payload.newTrack = inputObj.newTrack;
+    return payload;
+  };
+
+  const handleScenarioTypeChange = nextType => {
+    const altTrack = profile?.track === 'Software Systems' ? 'AI & Data Science' : 'Software Systems';
+    const nextRetake = retakableCourses.some(r => r.course_code === scnInput.retakeCourse)
+      ? scnInput.retakeCourse
+      : (retakableCourses[0]?.course_code || '');
+    const nextAdd = addableCourses.some(c => c.code === scnInput.addCourse)
+      ? scnInput.addCourse
+      : (addableCourses[0]?.code || '');
+    const nextLoad = nextType === 'CREDIT_LOAD' ? 6 : 12;
+
+    const updated = {
+      ...scnInput,
+      changeType: nextType,
+      creditLoad: nextLoad,
+      retakeCourse: nextRetake,
+      addCourse: nextAdd,
+      newTrack: nextType === 'CHANGE_TRACK' ? altTrack : scnInput.newTrack
+    };
+    setScnInput(updated);
+    setScnResult(null);
+
+    if (nextType === 'CREDIT_LOAD') setScnName(`Credit Load (${nextLoad} hrs/sem)`);
+    else if (nextType === 'RETAKE_COURSE') setScnName(`Retake ${nextRetake || 'Course'}`);
+    else if (nextType === 'ADD_COURSE') setScnName(`Add Elective ${nextAdd || 'Course'}`);
+    else if (nextType === 'CHANGE_TRACK') setScnName(`Switch Track to ${altTrack}`);
+  };
 
   return (
     <div className="app-shell">
@@ -817,7 +881,7 @@ export default function StudentPortal({ user, onLogout }) {
                 <div className="form-row">
                   <div className="field">
                     <label>Scenario Type</label>
-                    <select value={scnInput.changeType} onChange={e => setScnInput({ ...scnInput, changeType: e.target.value })}>
+                    <select value={scnInput.changeType} onChange={e => handleScenarioTypeChange(e.target.value)}>
                       <option value="CREDIT_LOAD">Change Semester Credit Load</option>
                       <option value="RETAKE_COURSE">Retake Failed / Completed Course</option>
                       <option value="ADD_COURSE">Add Extra Elective Course</option>
@@ -829,25 +893,61 @@ export default function StudentPortal({ user, onLogout }) {
                     <label>Target Credit Load / Sem</label>
                     <input
                       type="number"
+                      min={3}
+                      max={18}
+                      step={3}
                       value={scnInput.creditLoad}
-                      onChange={e => setScnInput({ ...scnInput, creditLoad: Number(e.target.value) })}
+                      onChange={e => {
+                        const val = Number(e.target.value);
+                        setScnInput({ ...scnInput, creditLoad: val });
+                        setScnResult(null);
+                        if (scnInput.changeType === 'CREDIT_LOAD') {
+                          setScnName(`Credit Load (${val} hrs/sem)`);
+                        }
+                      }}
                     />
                   </div>
 
                   {scnInput.changeType === 'RETAKE_COURSE' && (
                     <div className="field">
                       <label>Course to Retake</label>
-                      <select value={scnInput.retakeCourse} onChange={e => setScnInput({ ...scnInput, retakeCourse: e.target.value })}>
-                        {catalog.map(c => <option key={c.code} value={c.code}>{c.code} — {c.name}</option>)}
+                      <select
+                        value={scnInput.retakeCourse}
+                        onChange={e => {
+                          const code = e.target.value;
+                          setScnInput({ ...scnInput, retakeCourse: code });
+                          setScnResult(null);
+                          setScnName(`Retake ${code}`);
+                        }}
+                      >
+                        {retakableCourses.length === 0 && <option value="">No recorded courses available</option>}
+                        {retakableCourses.map(r => (
+                          <option key={r.course_code} value={r.course_code}>
+                            {r.course_code} — {r.course_name || r.course_code} (Grade: {r.grade})
+                          </option>
+                        ))}
                       </select>
                     </div>
                   )}
 
                   {scnInput.changeType === 'ADD_COURSE' && (
                     <div className="field">
-                      <label>Course to Add</label>
-                      <select value={scnInput.addCourse} onChange={e => setScnInput({ ...scnInput, addCourse: e.target.value })}>
-                        {catalog.map(c => <option key={c.code} value={c.code}>{c.code} — {c.name}</option>)}
+                      <label>Extra Elective Course to Add</label>
+                      <select
+                        value={scnInput.addCourse}
+                        onChange={e => {
+                          const code = e.target.value;
+                          setScnInput({ ...scnInput, addCourse: code });
+                          setScnResult(null);
+                          setScnName(`Add Elective ${code}`);
+                        }}
+                      >
+                        {addableCourses.length === 0 && <option value="">No extra elective courses available</option>}
+                        {addableCourses.map(c => (
+                          <option key={c.code} value={c.code}>
+                            {c.code} — {c.name} ({c.credits} cr{c.prerequisites?.length ? ` · Prereq: ${c.prerequisites.join(', ')}` : ''})
+                          </option>
+                        ))}
                       </select>
                     </div>
                   )}
@@ -855,7 +955,15 @@ export default function StudentPortal({ user, onLogout }) {
                   {scnInput.changeType === 'CHANGE_TRACK' && (
                     <div className="field">
                       <label>Hypothetical Track</label>
-                      <select value={scnInput.newTrack} onChange={e => setScnInput({ ...scnInput, newTrack: e.target.value })}>
+                      <select
+                        value={scnInput.newTrack}
+                        onChange={e => {
+                          const trk = e.target.value;
+                          setScnInput({ ...scnInput, newTrack: trk });
+                          setScnResult(null);
+                          setScnName(`Switch Track to ${trk}`);
+                        }}
+                      >
                         <option value="Software Systems">Software Systems</option>
                         <option value="AI & Data Science">AI &amp; Data Science</option>
                       </select>
@@ -866,7 +974,8 @@ export default function StudentPortal({ user, onLogout }) {
                     className="btn btn-primary"
                     onClick={async () => {
                       try {
-                        const res = await api.post('/api/scenarios/run', { studentId, input: scnInput });
+                        const payload = buildScenarioPayload();
+                        const res = await api.post('/api/scenarios/run', { studentId, input: payload });
                         setScnResult(res);
                         notify(`Scenario simulated: ${res.impactSummary}`);
                       } catch (err) {
@@ -882,8 +991,11 @@ export default function StudentPortal({ user, onLogout }) {
                   <div style={{ marginTop: 14, padding: 14, background: '#f8fafc', borderRadius: 9, border: '1px solid #cbd5e1' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
                       <div>
-                        <strong>Baseline Graduation:</strong> {scnResult.baselineSemester} →{' '}
-                        <strong>Scenario Graduation:</strong> {scnResult.projectedSemester} ({scnResult.impactSummary})
+                        <strong>Baseline Graduation:</strong> {scnResult.baselineSemester} ({scnResult.baselineRemainingSemesters} sem · {scnResult.baselineTotalCredits} cr · avg {scnResult.baselineAvgCreditsPerSem} hrs/sem) →{' '}
+                        <strong>Scenario Graduation:</strong> {scnResult.projectedSemester}
+                        <div style={{ fontSize: 12.5, color: '#334155', marginTop: 4 }}>
+                          {scnResult.impactSummary}
+                        </div>
                       </div>
                       <div style={{ display: 'flex', gap: 8 }}>
                         <input
@@ -896,7 +1008,12 @@ export default function StudentPortal({ user, onLogout }) {
                           className="btn btn-success btn-sm"
                           onClick={async () => {
                             try {
-                              await api.post('/api/scenarios', { studentId, name: scnName, input: scnInput });
+                              await api.post('/api/scenarios', {
+                                studentId,
+                                name: scnName,
+                                input: scnResult.input || buildScenarioPayload()
+                              });
+                              setCmpResult(null);
                               await refreshAll();
                               notify('Saved scenario to your account!');
                             } catch (err) {
@@ -908,6 +1025,53 @@ export default function StudentPortal({ user, onLogout }) {
                         </button>
                       </div>
                     </div>
+
+                    <div className="grid-4" style={{ marginTop: 12 }}>
+                      <div className="stat-card">
+                        <div className="stat-label">Projected Graduation</div>
+                        <div className="stat-value" style={{ fontSize: 18 }}>{scnResult.projectedSemester}</div>
+                        <div className="stat-note">Baseline: {scnResult.baselineSemester}</div>
+                      </div>
+                      <div className="stat-card">
+                        <div className="stat-label">Remaining Semesters</div>
+                        <div className="stat-value" style={{ fontSize: 18 }}>{scnResult.remainingSemesters}</div>
+                        <div className="stat-note">Baseline: {scnResult.baselineRemainingSemesters}</div>
+                      </div>
+                      <div className="stat-card">
+                        <div className="stat-label">Total Planned Credits</div>
+                        <div className="stat-value" style={{ fontSize: 18 }}>{scnResult.totalCredits} hrs</div>
+                        <div className="stat-note">Baseline: {scnResult.baselineTotalCredits} hrs</div>
+                      </div>
+                      <div className="stat-card">
+                        <div className="stat-label">Average Load</div>
+                        <div className="stat-value" style={{ fontSize: 18 }}>{scnResult.avgCreditsPerSem} hrs/sem</div>
+                        <div className="stat-note">Peak semester: {scnResult.maxSemesterCredits} hrs</div>
+                      </div>
+                    </div>
+
+                    {scnResult.roadmap?.length > 0 && (
+                      <div className="sem-grid" style={{ marginTop: 12 }}>
+                        {scnResult.roadmap.map(sem => (
+                          <div key={sem.term} className="sem-box">
+                            <div className="sem-box-hdr">
+                              <span>{sem.termName}</span>
+                              <span>{sem.credits} hrs</span>
+                            </div>
+                            {(sem.courses || []).map(c => (
+                              <div key={c.code} className="course-tag">
+                                <span>
+                                  <strong>{c.code}</strong> {c.name}
+                                  {c.isRetake && <span className="badge badge-warn" style={{ marginLeft: 6 }}>Retake</span>}
+                                  {c.isExtra && <span className="badge badge-info" style={{ marginLeft: 6 }}>Added</span>}
+                                  {c.addedAsPrereqFor && <span className="badge badge-info" style={{ marginLeft: 6 }}>Prereq for {c.addedAsPrereqFor}</span>}
+                                </span>
+                                <span>{c.credits} cr</span>
+                              </div>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -939,8 +1103,11 @@ export default function StudentPortal({ user, onLogout }) {
                 </div>
 
                 <table className="data-table">
-                  <thead><tr><th>Select</th><th>Scenario Name</th><th>Type</th><th>Projected Graduation</th><th>Semesters</th><th>Avg Credits/Sem</th><th>Action</th></tr></thead>
+                  <thead><tr><th>Select</th><th>Scenario Name</th><th>Type</th><th>Projected Graduation</th><th>Semesters</th><th>Total Credits</th><th>Avg Credits/Sem</th><th>Action</th></tr></thead>
                   <tbody>
+                    {scenarios.length === 0 && (
+                      <tr><td colSpan={8} style={{ textAlign: 'center', color: '#64748b' }}>No saved scenarios yet. Run a scenario above and click Save Scenario to compare it against your baseline plan.</td></tr>
+                    )}
                     {scenarios.map(s => (
                       <tr key={s.scenarioId}>
                         <td>
@@ -954,12 +1121,15 @@ export default function StudentPortal({ user, onLogout }) {
                         <td>{s.changeType}</td>
                         <td>{s.projectedSemester}</td>
                         <td>{s.remainingSemesters}</td>
-                        <td>{s.avgCreditsPerSem} hrs</td>
+                        <td>{s.totalCredits} hrs</td>
+                        <td>{s.avgCreditsPerSem} hrs/sem</td>
                         <td>
                           <button
                             className="btn btn-crimson btn-sm"
                             onClick={async () => {
                               await api.del(`/api/scenarios/${s.scenarioId}`);
+                              setSelectedScnIds(prev => prev.filter(x => x !== s.scenarioId));
+                              setCmpResult(null);
                               await refreshAll();
                             }}
                           >
@@ -981,10 +1151,11 @@ export default function StudentPortal({ user, onLogout }) {
                         <div key={it.id} className="stat-card" style={{ borderLeftColor: it.isRecommended ? '#16a34a' : '#94a3b8', background: it.isRecommended ? '#f0fdf4' : '#fff' }}>
                           <div className="stat-label">{it.isRecommended ? '★ BEST MATCH' : 'ALTERNATIVE'}</div>
                           <div style={{ fontWeight: 700, fontSize: 15, marginTop: 4 }}>{it.name}</div>
-                          <div style={{ fontSize: 13, marginTop: 6 }}>
+                          <div style={{ fontSize: 13, marginTop: 6, lineHeight: 1.55 }}>
                             Graduation: <strong>{it.projectedSemester}</strong><br />
                             Remaining Semesters: <strong>{it.remainingSemesters}</strong><br />
-                            Avg Load: <strong>{it.avgCreditsPerSem} hrs/sem</strong>
+                            Total Planned Credits: <strong>{it.totalCredits} hrs</strong><br />
+                            Average Load: <strong>{it.avgCreditsPerSem} hrs/sem</strong> (Peak: {it.maxSemesterCredits} hrs)
                           </div>
                         </div>
                       ))}

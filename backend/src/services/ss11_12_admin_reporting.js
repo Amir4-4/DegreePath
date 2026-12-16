@@ -239,8 +239,18 @@ class SemesterManager {
     return cur ? cur.semester_id : 'Fall-2026';
   }
   getTermOrder(semesterId) {
-    const sem = this.adminDB.findAllSemesters().find(s => s.semester_id === semesterId);
-    return sem ? sem.term_order : 99;
+    const all = this.adminDB.findAllSemesters();
+    const sem = all.find(s => s.semester_id === semesterId);
+    if (sem) return sem.term_order;
+    // Dynamically compute chronological order for projected future semesters (e.g. Fall-2029, Spring-2030)
+    const match = /^(Spring|Fall)-(\d{4})$/.exec(String(semesterId || ''));
+    if (match) {
+      const term = match[1];
+      const year = Number(match[2]);
+      // Base anchor: Fall-2025 is term_order 1, Spring-2026 is 2, Fall-2026 is 3, ...
+      return (year - 2025) * 2 + (term === 'Fall' ? 1 : 0);
+    }
+    return 99;
   }
   isValidSemester(semesterId) {
     return this.adminDB.findAllSemesters().some(s => s.semester_id === semesterId);
