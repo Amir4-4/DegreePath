@@ -361,7 +361,7 @@ class PlanValidationManager {
     const row = this.db.prepare('SELECT * FROM d5_study_plans WHERE plan_id = ?').get(planId);
     if (!row) throw new Error('Study plan not found');
     if (row.status === 'SUBMITTED') {
-      throw new Error('This plan is currently Submitted for advisor review and cannot be edited until the advisor decides (FR-11.6)');
+      throw new Error('This plan is currently Submitted for advisor review and cannot be edited until the advisor decides');
     }
     const hydrated = this._hydrateSemesters(semesters);
     const val = this.validate(row.student_id, hydrated);

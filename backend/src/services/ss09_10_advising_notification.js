@@ -186,10 +186,10 @@ class AlertManager {
 
   createAlert(advisorId, studentId, category, reason) {
     if (!category || !reason || !String(reason).trim()) {
-      throw new Error('Alert category and reason are required (FR-20.1)');
+      throw new Error('Alert category and reason are required');
     }
     if (!this.student.isAssigned(advisorId, studentId)) {
-      throw new Error('Access denied: this student is not assigned to you (FR-17.2)');
+      throw new Error('Access denied: this student is not assigned to you');
     }
     const id = `ALT-${Date.now().toString().slice(-5)}`;
     const now = new Date().toISOString();
@@ -242,7 +242,7 @@ class AdvisingManager {
   _ensureAdvisor(advisorId) {
     const role = this.auth.getRole(advisorId);
     if (role !== 'ADVISOR') {
-      throw new Error('Access denied: Advisor role required (FR-17.3)');
+      throw new Error('Access denied: Advisor role required');
     }
   }
 
@@ -293,7 +293,7 @@ class AdvisingManager {
   rejectPlan(advisorId, planId, reason) {
     this._ensureAdvisor(advisorId);
     if (!reason || !String(reason).trim()) {
-      throw new Error('A rejection reason is required when rejecting a study plan (FR-18.2)');
+      throw new Error('A rejection reason is required when rejecting a study plan');
     }
     const plan = this.db.prepare('SELECT * FROM d5_study_plans WHERE plan_id = ?').get(planId);
     if (!plan) throw new Error('Study plan not found');
@@ -321,7 +321,7 @@ class AdvisingManager {
   addFeedback(advisorId, planId, comment) {
     this._ensureAdvisor(advisorId);
     if (!comment || !String(comment).trim()) {
-      throw new Error('Feedback comment cannot be empty (FR-18.3)');
+      throw new Error('Feedback comment cannot be empty');
     }
     const plan = this.db.prepare('SELECT * FROM d5_study_plans WHERE plan_id = ?').get(planId);
     if (!plan) throw new Error('Study plan not found');

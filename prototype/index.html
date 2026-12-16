@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DegreePath — Interactive Clickable UI Prototype (CSE251)</title>
+  <title>DegreePath — Interactive Clickable UI Prototype</title>
   <style>
     :root {
       --navy: #0f2350;
@@ -199,13 +199,13 @@
     <div class="proto-brand">
       <span class="proto-tag">UI PROTOTYPE</span>
       <strong>DegreePath Interactive Prototype</strong>
-      <span id="screen-counter" style="color:#94a3b8;font-size:12px;">Screen 1 / 20</span>
+      <span id="screen-counter" style="color:#94a3b8;font-size:12px;">Screen 1 / 22</span>
     </div>
 
     <div class="flow-pills">
-      <button class="flow-pill" onclick="go('flowmap')" id="pill-flow">🗺 All 20 Screens Map</button>
-      <button class="flow-pill" onclick="go('login')" id="pill-login">🔐 Login (FR-01)</button>
-      <button class="flow-pill" onclick="go('stu-progress')" id="pill-stu">🎓 Student Portal (9)</button>
+      <button class="flow-pill" onclick="go('flowmap')" id="pill-flow">🗺 All Screens Map</button>
+      <button class="flow-pill" onclick="go('login')" id="pill-login">🔐 Login</button>
+      <button class="flow-pill" onclick="go('stu-progress')" id="pill-stu">🎓 Student Portal (10)</button>
       <button class="flow-pill" onclick="go('adv-students')" id="pill-adv">🧭 Advisor Portal (4)</button>
       <button class="flow-pill" onclick="go('adm-catalog')" id="pill-adm">⚙️ Admin Portal (6)</button>
     </div>
@@ -236,30 +236,30 @@
 
   <script>
     const STU_NAV = [
-      ['stu-progress',  '1. Progress Dashboard (FR-04)'],
-      ['stu-profile',   '2. My Profile & Track (FR-02)'],
-      ['stu-records',   '3. Academic Records (FR-03)'],
-      ['stu-offerings', '4. Requirements & Seats (FR-07/08)'],
-      ['stu-planner',   '5. Generate Study Plan (FR-09/10)'],
-      ['stu-alts',      '6. Alternative Plans (FR-12)'],
-      ['stu-saved',     '7. My Saved Plans (FR-11)'],
-      ['stu-grad',      '8. Graduation & Delays (FR-13/14)'],
-      ['stu-whatif',    '9. What-If & Compare (FR-15/16)'],
-      ['stu-inbox',     '10. Notifications Inbox (FR-20.4)']
+      ['stu-progress',  'Academic Progress'],
+      ['stu-profile',   'My Profile & Track'],
+      ['stu-records',   'Academic Records'],
+      ['stu-offerings', 'Curriculum & Offerings'],
+      ['stu-planner',   'Generate Study Plan'],
+      ['stu-alts',      'Alternative Plans'],
+      ['stu-saved',     'My Saved Plans'],
+      ['stu-grad',      'Graduation & Delays'],
+      ['stu-whatif',    'What-If Scenarios'],
+      ['stu-inbox',     'Notifications Inbox']
     ];
     const ADV_NAV = [
-      ['adv-students', '1. Assigned Students (FR-17/19)'],
-      ['adv-review',   '2. Review Study Plans (FR-18)'],
-      ['adv-alerts',   '3. Academic Alerts (FR-20)'],
-      ['adv-account',  '4. Advisor Settings (FR-01.3)']
+      ['adv-students', 'Assigned Students & Monitor'],
+      ['adv-review',   'Review Study Plans'],
+      ['adv-alerts',   'Academic Alerts'],
+      ['adv-account',  'Account Settings']
     ];
     const ADM_NAV = [
-      ['adm-catalog',   '1. Course Catalog (FR-05)'],
-      ['adm-prereq',    '2. Prerequisite Graph (FR-06)'],
-      ['adm-offerings', '3. Programs & Sections (FR-07/08)'],
-      ['adm-users',     '4. Users & Roles (FR-21)'],
-      ['adm-rules',     '5. Rules & Semesters (FR-22/23)'],
-      ['adm-reports',   '6. Academic Reports (FR-24)']
+      ['adm-catalog',   'Course Catalog'],
+      ['adm-prereq',    'Prerequisite Graph'],
+      ['adm-offerings', 'Programs & Sections'],
+      ['adm-users',     'Users & Roles'],
+      ['adm-rules',     'Rules & Semesters'],
+      ['adm-reports',   'Academic Reports']
     ];
 
     const SCREENS = [
@@ -283,14 +283,14 @@
             <div>
               <span class="proto-tag">${portalBadge}</span>
               <div style="font-size:18px;font-weight:800;margin:6px 0 2px;">DegreePath</div>
-              <div style="font-size:11px;color:#93c5fd;margin-bottom:14px;">AIU · CSE251 Prototype</div>
+              <div style="font-size:11px;color:#93c5fd;margin-bottom:14px;">Alamein International University</div>
               ${navItems.map(([id, lbl]) => `
                 <button class="mock-nav-item ${id === activeId ? 'active' : ''}" data-goto="${id}" onclick="go('${id}')">${lbl}</button>
               `).join('')}
             </div>
             <div style="border-top:1px solid rgba(255,255,255,0.15);padding-top:10px;font-size:12px;">
               <div style="font-weight:700;">${roleUser}</div>
-              <button class="m-btn ghost" style="width:100%;justify-content:center;margin-top:8px;" data-goto="login" onclick="go('login')">Log Out (FR-01.2)</button>
+              <button class="m-btn ghost" style="width:100%;justify-content:center;margin-top:8px;" data-goto="login" onclick="go('login')">Log Out</button>
             </div>
           </aside>
           <main class="mock-main">
@@ -308,23 +308,23 @@
       if (id === 'flowmap') {
         return `
           <div style="padding:24px 28px;">
-            <h2 style="margin:0 0 6px;color:#0f2350;">DegreePath — Complete Clickable UI Architecture (20 Linked Screens)</h2>
-            <p style="margin:0 0 18px;font-size:13.5px;color:#52627a;">Click any screen card below (or follow the highlighted blue hotspots inside each screen) to click through all 24 Use Cases across Student, Academic Advisor, and Administrator roles.</p>
+            <h2 style="margin:0 0 6px;color:#0f2350;">DegreePath — Complete Clickable UI Prototype</h2>
+            <p style="margin:0 0 18px;font-size:13.5px;color:#52627a;">Click any screen card below (or follow the highlighted blue hotspots inside each screen) to navigate every workflow across the Student, Academic Advisor, and Administrator portals.</p>
             <div class="flow-grid">
               <div class="flow-col">
-                <h3 style="margin:0 0 10px;color:#0f2350;font-size:14.5px;">🔐 Entry &amp; Student Portal (IStudentPortal)</h3>
-                <button class="flow-node" data-goto="login" onclick="go('login')">01. Unified Role Login (FR-01)</button>
+                <h3 style="margin:0 0 10px;color:#0f2350;font-size:14.5px;">🔐 Entry &amp; Student Portal</h3>
+                <button class="flow-node" data-goto="login" onclick="go('login')">Unified Role Login</button>
                 ${STU_NAV.map(([sid, lbl]) => `<button class="flow-node" data-goto="${sid}" onclick="go('${sid}')">${lbl}</button>`).join('')}
               </div>
               <div class="flow-col">
-                <h3 style="margin:0 0 10px;color:#0f2350;font-size:14.5px;">🧭 Academic Advisor Portal (IAdvisorPortal)</h3>
+                <h3 style="margin:0 0 10px;color:#0f2350;font-size:14.5px;">🧭 Academic Advisor Portal</h3>
                 ${ADV_NAV.map(([sid, lbl]) => `<button class="flow-node" data-goto="${sid}" onclick="go('${sid}')">${lbl}</button>`).join('')}
                 <div style="margin-top:14px;padding:10px;background:#eff6ff;border-radius:8px;font-size:12px;color:#1e3a8a;">
-                  <strong>Cross-Role Flow:</strong> Student submits plan on Screen 7 → Advisor approves/rejects on Advisor Screen 2 → Notification lands in Student Screen 10!
+                  <strong>Cross-Role Flow:</strong> Student submits a study plan in My Saved Plans → Advisor approves or rejects in Review Study Plans → Instant notice lands in Student Notifications Inbox!
                 </div>
               </div>
               <div class="flow-col">
-                <h3 style="margin:0 0 10px;color:#0f2350;font-size:14.5px;">⚙️ Administrator Portal (IAdminPortal)</h3>
+                <h3 style="margin:0 0 10px;color:#0f2350;font-size:14.5px;">⚙️ Administrator Portal</h3>
                 ${ADM_NAV.map(([sid, lbl]) => `<button class="flow-node" data-goto="${sid}" onclick="go('${sid}')">${lbl}</button>`).join('')}
               </div>
             </div>
@@ -337,9 +337,9 @@
           <div style="flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f2350,#1d4b8f);padding:30px;">
             <div style="background:#fff;max-width:780px;width:100%;border-radius:14px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
               <div>
-                <span class="proto-tag">FR-01 · SS-01 AUTH</span>
+                <span class="proto-tag">ALAMEIN INTERNATIONAL UNIVERSITY</span>
                 <h2 style="color:#0f2350;margin:8px 0;">DegreePath Portal Login</h2>
-                <p style="font-size:13px;color:#52627a;">Enter university email &amp; password. Role redirection opens Student, Advisor, or Admin dashboard automatically.</p>
+                <p style="font-size:13px;color:#52627a;">Enter your university email and password to open your Student, Advisor, or Administrator dashboard.</p>
                 <div style="margin-bottom:10px;"><label style="font-size:12px;font-weight:600;">Email</label><input value="amir.student@aiu.edu.eg" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/></div>
                 <div style="margin-bottom:14px;"><label style="font-size:12px;font-weight:600;">Password</label><input type="password" value="Password123!" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/></div>
                 <button class="m-btn" style="width:100%;justify-content:center;" data-goto="stu-progress" onclick="go('stu-progress')">Sign In as Student →</button>
@@ -357,23 +357,23 @@
 
       // ==================== STUDENT SCREENS ====================
       if (id === 'stu-progress') {
-        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Academic Progress Overview (FR-04)', 'SS-02 Student Service · ProgressManager', `
+        return shell('Student Portal', 'Amir Emil · 24100316', STU_NAV, id, 'Academic Progress', 'B.Sc. in Computer Science & Engineering · Software Systems Track', `
           <div class="cards-row">
-            <div class="m-stat green"><div class="lbl">Completion (FR-04.4)</div><div class="val">50.0%</div></div>
-            <div class="m-stat"><div class="lbl">Earned Credits (FR-04.3)</div><div class="val">21 / 42</div></div>
+            <div class="m-stat green"><div class="lbl">Degree Completion</div><div class="val">50.0%</div></div>
+            <div class="m-stat"><div class="lbl">Earned Credits</div><div class="val">21 / 42</div></div>
             <div class="m-stat"><div class="lbl">Cumulative GPA</div><div class="val">3.74</div></div>
             <div class="m-stat green"><div class="lbl">Predicted Graduation</div><div class="val">Spring 2028</div></div>
           </div>
           <div class="m-card">
             <strong>Quick Actions:</strong>
             <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
-              <button class="m-btn" data-goto="stu-planner" onclick="go('stu-planner')">Generate New Study Plan (FR-09) →</button>
-              <button class="m-btn ghost" data-goto="stu-grad" onclick="go('stu-grad')">View Graduation Simulation (FR-13) →</button>
-              <button class="m-btn ghost" data-goto="stu-whatif" onclick="go('stu-whatif')">Run What-If Scenario (FR-15) →</button>
+              <button class="m-btn" data-goto="stu-planner" onclick="go('stu-planner')">Generate New Study Plan →</button>
+              <button class="m-btn ghost" data-goto="stu-grad" onclick="go('stu-grad')">View Graduation Simulation →</button>
+              <button class="m-btn ghost" data-goto="stu-whatif" onclick="go('stu-whatif')">Run What-If Scenario →</button>
             </div>
           </div>
           <div class="m-card">
-            <strong>Remaining Missing Requirements (FR-04.2 — 7 courses / 21 credits):</strong>
+            <strong>Remaining Missing Requirements (7 courses / 21 credits):</strong>
             <table class="m-table" style="margin-top:8px;">
               <thead><tr><th>Code</th><th>Course Name</th><th>Category</th><th>Credits</th></tr></thead>
               <tbody>
@@ -388,29 +388,29 @@
       }
 
       if (id === 'stu-profile') {
-        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Student Profile & Degree Track (FR-02)', 'SS-02 Student Service · ProfileManager', `
+        return shell('Student Portal', 'Amir Emil · 24100316', STU_NAV, id, 'My Profile & Track', 'Personal Details, Degree Program & Academic Specialization', `
           <div class="m-card">
             <div class="cards-row">
               <div class="m-stat"><div class="lbl">Student Name</div><div class="val" style="font-size:17px;">Amir Emil</div></div>
               <div class="m-stat"><div class="lbl">University ID</div><div class="val" style="font-size:17px;">24100316</div></div>
               <div class="m-stat"><div class="lbl">Degree Program</div><div class="val" style="font-size:16px;">B.Sc. CSE (CSE-BSC)</div></div>
             </div>
-            <p style="font-size:13px;"><strong>Editable Profile Fields (FR-02.2 &amp; FR-02.3):</strong> Phone: <code>+20 100 555 2410</code> · Track: <code>Software Systems</code></p>
-            <button class="m-btn" onclick="flash('✓ Profile saved in D2 Student DB!')">Save Profile Updates</button>
+            <p style="font-size:13px;"><strong>Contact &amp; Track Settings:</strong> Phone: <code>+20 100 555 2410</code> · Track: <code>Software Systems</code></p>
+            <button class="m-btn" onclick="flash('✓ Profile updates saved successfully!')">Save Profile Updates</button>
             <button class="m-btn ghost" data-goto="stu-offerings" onclick="go('stu-offerings')">View Track Requirements →</button>
           </div>
         `);
       }
 
       if (id === 'stu-records') {
-        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Academic Course Records (FR-03)', 'SS-02 Student Service · RecordManager + SOLID IRecordRule', `
+        return shell('Student Portal', 'Amir Emil · 24100316', STU_NAV, id, 'Academic Records', 'Completed Course History & Earned Grades', `
           <div class="m-card">
-            <strong>Add Completed Course (FR-03.2) &amp; Enter Grade (FR-03.3):</strong>
+            <strong>Add Completed Course &amp; Grade:</strong>
             <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
               <input value="CSE261 — Operating Systems" style="padding:7px;border:1px solid #cbd5e1;border-radius:6px;flex:1;" readonly />
               <input value="Fall-2026" style="padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:120px;" readonly />
               <input value="A" style="padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:70px;" readonly />
-              <button class="m-btn" onclick="flash('✓ Validated via IRecordRule & ICatalog and saved to D2 Student DB!')">Add Record</button>
+              <button class="m-btn" onclick="flash('✓ Course record validated and saved!')">Add Record</button>
             </div>
           </div>
           <div class="m-card">
@@ -428,9 +428,9 @@
       }
 
       if (id === 'stu-offerings') {
-        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Degree Requirements & Semester Offerings (FR-07.4 / FR-08.4)', 'SS-04 Requirements Service', `
+        return shell('Student Portal', 'Amir Emil · 24100316', STU_NAV, id, 'Curriculum & Offerings', 'Program Requirements, Section Schedules & Available Seats', `
           <div class="m-card">
-            <strong>Spring 2027 Offered Sections &amp; Available Seats (FR-08.4):</strong>
+            <strong>Spring 2027 Offered Sections &amp; Available Seats:</strong>
             <table class="m-table" style="margin-top:10px;">
               <thead><tr><th>Code</th><th>Course Name</th><th>Prerequisites</th><th>Schedule</th><th>Available Seats</th></tr></thead>
               <tbody>
@@ -447,13 +447,13 @@
       }
 
       if (id === 'stu-planner') {
-        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Generate Study Plan (FR-09 & FR-10)', 'SS-05 Plan Generation Service · ScheduleManager + ISchedulingConstraint', `
+        return shell('Student Portal', 'Amir Emil · 24100316', STU_NAV, id, 'Generate Study Plan', 'Automated Semester Scheduling with Prerequisite & Credit-Limit Checks', `
           <div class="m-card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <div><strong>Target Load:</strong> 12 Credits / Semester · <strong>Credit Limits (FR-10.2):</strong> Min 9, Max 18 hrs</div>
+              <div><strong>Target Load:</strong> 12 Credits / Semester · <strong>Allowed Load:</strong> 9 to 18 hrs/semester</div>
               <div style="display:flex;gap:8px;">
-                <button class="m-btn green" data-goto="stu-saved" onclick="flash('✓ Saved plan to D5 Plan DB!'); go('stu-saved')">Save Generated Plan (FR-11.4) →</button>
-                <button class="m-btn ghost" data-goto="stu-alts" onclick="go('stu-alts')">View Alternatives (FR-12) →</button>
+                <button class="m-btn green" data-goto="stu-saved" onclick="flash('✓ Study plan saved!'); go('stu-saved')">Save Generated Plan →</button>
+                <button class="m-btn ghost" data-goto="stu-alts" onclick="go('stu-alts')">View Alternatives →</button>
               </div>
             </div>
             <div class="cards-row" style="margin-top:14px;">
@@ -466,20 +466,20 @@
       }
 
       if (id === 'stu-alts') {
-        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Alternative Study Plan Variants (FR-12)', 'SS-05 VariantManager & SS-06 PlanValidationManager', `
+        return shell('Student Portal', 'Amir Emil · 24100316', STU_NAV, id, 'Alternative Plans', 'Compare Valid Study Plan Load Variants', `
           <div class="m-card">
-            <strong>Variant A — Accelerated 18-Credit Load:</strong> Finishes in 3 semesters (Spring 2028) with lighter final year.
-            <button class="m-btn green" style="float:right;" data-goto="stu-saved" onclick="flash('✓ Saved Variant A!'); go('stu-saved')">Choose &amp; Save (FR-12.4)</button>
+            <strong>Variant A — Accelerated 18-Credit Load:</strong> Finishes in 3 semesters (Spring 2028) with a lighter final year.
+            <button class="m-btn green" style="float:right;" data-goto="stu-saved" onclick="flash('✓ Saved Variant A!'); go('stu-saved')">Choose &amp; Save</button>
           </div>
           <div class="m-card">
             <strong>Variant B — Balanced 9-Credit Load:</strong> Spreads remaining 21 credits evenly across 3 semesters (9 + 9 + 3).
-            <button class="m-btn ghost" style="float:right;" data-goto="stu-saved" onclick="flash('✓ Saved Variant B!'); go('stu-saved')">Choose &amp; Save (FR-12.4)</button>
+            <button class="m-btn ghost" style="float:right;" data-goto="stu-saved" onclick="flash('✓ Saved Variant B!'); go('stu-saved')">Choose &amp; Save</button>
           </div>
         `);
       }
 
       if (id === 'stu-saved') {
-        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'My Saved Study Plans (FR-11.1 – FR-11.6)', 'SS-06 Plan Validation Service · D5 Plan DB', `
+        return shell('Student Portal', 'Amir Emil · 24100316', STU_NAV, id, 'My Saved Plans', 'Edit Draft Plans, Revalidate & Submit for Advisor Approval', `
           <div class="m-card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <div>
@@ -487,7 +487,7 @@
                 <div style="font-size:12px;color:#64748b;">21 Credits · 3 Semesters · Validated against Prerequisites &amp; Credit Limits</div>
               </div>
               <div style="display:flex;gap:8px;">
-                <button class="m-btn" data-goto="adv-review" onclick="flash('✓ Plan submitted! Status = SUBMITTED (locked until Advisor decides).'); go('adv-review')">Submit to Advisor (FR-11.6) → Preview Advisor View</button>
+                <button class="m-btn" data-goto="adv-review" onclick="flash('✓ Plan submitted to Advisor! Editing locked pending review.'); go('adv-review')">Submit to Advisor → Preview Advisor View</button>
               </div>
             </div>
           </div>
@@ -495,14 +495,14 @@
       }
 
       if (id === 'stu-grad') {
-        return shell('IStudentPortal', 'Sara Khaled · 24100999 (At-Risk Demo)', STU_NAV, id, 'Graduation Prediction & Delay Analysis (FR-13 & FR-14)', 'SS-07 Graduation Service · PredictionManager + SOLID IDelayRule', `
+        return shell('Student Portal', 'Sara Khaled · 24100999', STU_NAV, id, 'Graduation & Delays', 'Predicted Graduation Semester & Automated Delay Diagnosis', `
           <div class="cards-row">
             <div class="m-stat"><div class="lbl">Expected Graduation</div><div class="val">Spring 2028</div></div>
-            <div class="m-stat red"><div class="lbl">Predicted Date (FR-13.3)</div><div class="val">Fall 2028</div></div>
-            <div class="m-stat red"><div class="lbl">Delay Status (FR-14.1)</div><div class="val">+1 Semester</div></div>
+            <div class="m-stat red"><div class="lbl">Predicted Graduation</div><div class="val">Fall 2028</div></div>
+            <div class="m-stat red"><div class="lbl">Graduation Status</div><div class="val">Delayed (+1 Sem)</div></div>
           </div>
           <div class="m-card" style="background:#fff5f5;border-color:#fca5a5;">
-            <strong style="color:#991b1b;">SOLID IDelayRule Diagnostics (FR-14.2):</strong>
+            <strong style="color:#991b1b;">Detected Graduation Delay Reasons:</strong>
             <ul style="margin:8px 0 0;font-size:13px;color:#991b1b;">
               <li><strong>[FAILED_COURSES]</strong> Failed course [CSE201] must be retaken before graduation.</li>
               <li><strong>[BLOCKED_PREREQUISITE_CHAIN]</strong> Unpassed CSE201 blocks CSE261, CSE301, and CSE305.</li>
@@ -515,15 +515,15 @@
       }
 
       if (id === 'stu-whatif') {
-        return shell('IStudentPortal', 'Sara Khaled · 24100999', STU_NAV, id, 'What-If Scenarios & Side-by-Side Comparison (FR-15 & FR-16)', 'SS-08 Scenario Service · Real academic record remains untouched', `
+        return shell('Student Portal', 'Sara Khaled · 24100999', STU_NAV, id, 'What-If Scenarios', 'Simulate Academic Changes Side by Side Without Modifying Official Records', `
           <div class="m-card">
-            <strong>Scenario Simulation (FR-15.4):</strong> Retake <code>CSE201</code> + Increase load to <code>15 credits/semester</code>
+            <strong>Scenario Simulation:</strong> Retake <code>CSE201</code> + Increase load to <code>15 credits/semester</code>
             <div style="margin-top:10px;padding:10px;background:#dcfce7;color:#166534;border-radius:7px;font-weight:600;font-size:13px;">
               Result: Graduates 1 semester EARLIER (Fall 2028 → Spring 2028 — back On Track!)
             </div>
           </div>
           <div class="m-card">
-            <strong>Side-by-Side Comparison — Priority: Graduate Earlier (FR-16.1 &amp; FR-16.2)</strong>
+            <strong>Side-by-Side Comparison — Priority: Graduate Earlier</strong>
             <div class="cards-row" style="margin-top:10px;">
               <div class="m-stat"><div class="lbl">Current Baseline</div><div class="val" style="font-size:17px;">Fall 2028 (4 sems)</div></div>
               <div class="m-stat green"><div class="lbl">★ BEST MATCH: Fast Recovery</div><div class="val" style="font-size:17px;">Spring 2028 (3 sems)</div></div>
@@ -533,7 +533,7 @@
       }
 
       if (id === 'stu-inbox') {
-        return shell('IStudentPortal', 'Sara Khaled · 24100999', STU_NAV, id, 'Student Notifications Inbox (FR-20.4)', 'SS-10 Notification Service · InboxManager', `
+        return shell('Student Portal', 'Sara Khaled · 24100999', STU_NAV, id, 'Notifications Inbox', 'Academic Alerts, Study-Plan Decisions & Advisor Feedback', `
           <div class="m-card" style="background:#eff6ff;border-color:#93c5fd;">
             <span class="badge b-info">UNREAD</span> <strong>[DegreePath Alert] Academic Delay Risk Detected</strong>
             <p style="font-size:13px;margin:6px 0;">Your advisor Dr. Tarek Mansour issued an alert: Failed CSE201 blocks CSE301 and Senior Project chain by +1 semester.</p>
@@ -548,7 +548,7 @@
 
       // ==================== ADVISOR SCREENS ====================
       if (id === 'adv-students') {
-        return shell('IAdvisorPortal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Assigned Students & Progress Monitoring (FR-17 & FR-19)', 'SS-09 Advising Service · Blocks non-advisor roles (FR-17.3)', `
+        return shell('Advisor Portal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Assigned Students & Monitor', 'Academic Progress Monitoring & At-Risk Delay Detection', `
           <div class="m-card" style="border-left:5px solid #16a34a;">
             <strong>Amir Emil (24100316)</strong> · Software Systems · 21/42 Credits (50%) · <span class="badge b-ok">ON TRACK (Spring 2028)</span>
           </div>
@@ -568,7 +568,7 @@
       }
 
       if (id === 'adv-review') {
-        return shell('IAdvisorPortal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Review Submitted Study Plans (FR-18.1 – FR-18.3)', 'Read-Only Semester View · Dispatches Email & Inbox Notice within 1 min', `
+        return shell('Advisor Portal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Review Study Plans', 'Read-Only Semester Review, Approval Decisions & Guidance Feedback', `
           <div class="m-card">
             <strong>PLN-1002 · Sara Khaled — Recovery Study Plan</strong> <span class="badge b-info">SUBMITTED (READ-ONLY)</span>
             <div class="cards-row" style="margin-top:10px;">
@@ -577,33 +577,33 @@
               <div class="m-stat"><div class="lbl">Spring/Fall 2028 (12 hrs)</div><div style="font-size:12px;margin-top:4px;">CSE321, CSE361, CSE401, CSE402</div></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-              <button class="m-btn green" data-goto="stu-inbox" onclick="flash('✓ Approved! Email sent via Notification System.'); go('stu-inbox')">✓ Approve Plan &amp; Notify Student →</button>
-              <button class="m-btn red" onclick="flash('✓ Plan Rejected with reason and returned to student!')">✕ Reject with Reason</button>
-              <button class="m-btn ghost" onclick="flash('✓ Guidance feedback saved to D8 Advising DB!')">Add Feedback (FR-18.3)</button>
+              <button class="m-btn green" data-goto="stu-inbox" onclick="flash('✓ Approved! Email and inbox notice dispatched.'); go('stu-inbox')">✓ Approve Plan &amp; Notify Student →</button>
+              <button class="m-btn red" onclick="flash('✓ Plan returned for revision with advisor notes!')">✕ Reject with Reason</button>
+              <button class="m-btn ghost" onclick="flash('✓ Guidance feedback sent to student!')">Add Feedback</button>
             </div>
           </div>
         `);
       }
 
       if (id === 'adv-alerts') {
-        return shell('IAdvisorPortal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Manage Academic Alerts (FR-20.1 – FR-20.3)', 'SS-10 Notification Service · AlertManager + DispatchManager', `
+        return shell('Advisor Portal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Academic Alerts', 'Issue Early-Warning Alerts & Track Delivery Status', `
           <div class="m-card">
-            <strong>Create Academic Alert (FR-20.1):</strong> Student: <code>Sara Khaled</code> · Category: <code>DELAY_RISK</code>
+            <strong>Create Academic Alert:</strong> Student: <code>Sara Khaled</code> · Category: <code>DELAY_RISK</code>
             <div style="margin-top:10px;">
-              <button class="m-btn red" data-goto="stu-inbox" onclick="flash('✓ Alert created & emailed within 1 minute!'); go('stu-inbox')">Create &amp; Email Student → View Student Inbox</button>
-              <button class="m-btn ghost" onclick="flash('✓ Retried failed email deliveries via INotificationGateway!')">Retry Failed Emails (FR-20.2)</button>
+              <button class="m-btn red" data-goto="stu-inbox" onclick="flash('✓ Alert created & emailed to student!'); go('stu-inbox')">Create &amp; Email Student → View Student Inbox</button>
+              <button class="m-btn ghost" onclick="flash('✓ Retried pending email deliveries!')">Retry Pending Emails</button>
             </div>
           </div>
           <div class="m-card">
-            <strong>Issued Alerts (FR-20.3):</strong> ALT-501 · Sara Khaled · DELAY_RISK · Status: <span class="badge b-ok">RESOLVED</span>
+            <strong>Issued Alerts:</strong> ALT-501 · Sara Khaled · DELAY_RISK · Status: <span class="badge b-ok">RESOLVED</span>
           </div>
         `);
       }
 
       if (id === 'adv-account') {
-        return shell('IAdvisorPortal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Advisor Account Security (FR-01.3)', 'SS-01 Authentication Service', `
+        return shell('Advisor Portal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Account Settings', 'Manage Advisor Password & Security Preferences', `
           <div class="m-card">
-            <strong>Change Password:</strong> Salted PBKDF2-SHA256 hash stored in D1 Auth DB.
+            <strong>Change Password:</strong> Passwords are protected using salted cryptographic hashes.
             <div style="margin-top:10px;"><button class="m-btn" onclick="flash('✓ Password updated!')">Update Password</button></div>
           </div>
         `);
@@ -611,14 +611,14 @@
 
       // ==================== ADMIN SCREENS ====================
       if (id === 'adm-catalog') {
-        return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Manage Course Catalog (FR-05)', 'SS-03 Catalog Service · CourseManager', `
+        return shell('Admin Portal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Course Catalog', 'Add, Update & Manage University Courses', `
           <div class="m-card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong>Add / Edit / Remove Catalog Courses (FR-05.1 – FR-05.3)</strong>
-              <button class="m-btn" data-goto="adm-prereq" onclick="go('adm-prereq')">Open Prerequisite Graph Editor (FR-06) →</button>
+              <strong>University Course Catalog</strong>
+              <button class="m-btn" data-goto="adm-prereq" onclick="go('adm-prereq')">Open Prerequisite Graph Editor →</button>
             </div>
             <table class="m-table" style="margin-top:10px;">
-              <thead><tr><th>Code</th><th>Name</th><th>Credits</th><th>Usage Protection (FR-05.3)</th></tr></thead>
+              <thead><tr><th>Code</th><th>Name</th><th>Credits</th><th>Catalog Status</th></tr></thead>
               <tbody>
                 <tr><td><strong>CSE201</strong></td><td>Data Structures</td><td>3</td><td><span class="badge b-info">Protected (Required in CSE-BSC)</span></td></tr>
                 <tr><td><strong>CSE251</strong></td><td>Software Engineering</td><td>3</td><td><span class="badge b-info">Protected (Active Registrations)</span></td></tr>
@@ -630,11 +630,11 @@
       }
 
       if (id === 'adm-prereq') {
-        return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Manage Course Prerequisites (FR-06.1 – FR-06.3)', 'SS-03 PrerequisiteManager · SOLID SelfReferenceRule & AcyclicGraphRule', `
+        return shell('Admin Portal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Prerequisite Graph', 'Assign Course Prerequisites with Self-Reference & Cycle Prevention', `
           <div class="m-card">
             <strong>Assign / Validate Prerequisite Chain:</strong> Course <code>CSE102</code> → Candidate Prerequisite: <code>CSE301</code>
             <div style="margin-top:10px;display:flex;gap:8px;">
-              <button class="m-btn red" onclick="flash('✕ Rejected: Circular chain CSE102 -> CSE301 -> CSE201 -> CSE102')">Test Circular Chain Rejection (FR-06.3)</button>
+              <button class="m-btn red" onclick="flash('✕ Rejected: Circular chain CSE102 -> CSE301 -> CSE201 -> CSE102')">Test Circular Chain Rejection</button>
               <button class="m-btn green" onclick="flash('✓ Saved valid prerequisites in one atomic transaction!')">Save Valid Chain (CSE102 → CSE101)</button>
             </div>
           </div>
@@ -642,20 +642,20 @@
       }
 
       if (id === 'adm-offerings') {
-        return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Degree Programs & Semester Sections (FR-07 & FR-08)', 'SS-04 Requirements Service', `
+        return shell('Admin Portal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Programs & Sections', 'Degree Curriculum Requirements, Semester Offerings & Seat Capacities', `
           <div class="m-card">
             <strong>B.Sc. Computer Science &amp; Engineering (CSE-BSC · 42 Credit Hours)</strong>
-            <p style="font-size:13px;">Publish offerings (FR-08.1), manage section schedules (FR-08.2), and enforce enrolled-student floor when updating seat capacity (FR-08.3).</p>
+            <p style="font-size:13px;">Publish semester offerings, configure section schedules, and manage classroom seat capacities.</p>
             <button class="m-btn" onclick="flash('✓ Published Spring-2027 Section 02 (40 seats)!')">Publish Section</button>
           </div>
         `);
       }
 
       if (id === 'adm-users') {
-        return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Manage User Accounts, Roles & Grade Fixes (FR-21 & FR-03)', 'SS-11 AccountAdminManager + SS-01 Auth', `
+        return shell('Admin Portal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Users & Roles', 'Manage Accounts, Role Permissions & Administrative Grade Corrections', `
           <div class="m-card">
             <table class="m-table">
-              <thead><tr><th>User</th><th>Email</th><th>Role (FR-21.2)</th><th>Account State (FR-21.4)</th></tr></thead>
+              <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Account State</th></tr></thead>
               <tbody>
                 <tr><td>Amir Emil</td><td>amir.student@aiu.edu.eg</td><td>STUDENT</td><td><span class="badge b-ok">ACTIVE</span></td></tr>
                 <tr><td>Dr. Tarek Mansour</td><td>advisor@aiu.edu.eg</td><td>ADVISOR</td><td><span class="badge b-ok">ACTIVE</span></td></tr>
@@ -663,38 +663,38 @@
               </tbody>
             </table>
             <div style="margin-top:12px;">
-              <button class="m-btn" onclick="flash('✓ Created user account & recorded audit log!')">+ Create User Account</button>
+              <button class="m-btn" onclick="flash('✓ Created user account & recorded audit entry!')">+ Create User Account</button>
             </div>
           </div>
         `);
       }
 
       if (id === 'adm-rules') {
-        return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Academic Rules & Semesters (FR-22 & FR-23)', 'SS-11 RuleManager (SOLID IAcademicRule) + SemesterManager', `
+        return shell('Admin Portal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Rules & Semesters', 'Academic Credit Policies & Semester Registration Windows', `
           <div class="m-card">
-            <strong>Academic Rules (FR-22.1 – FR-22.3):</strong>
+            <strong>Configured Academic Rules:</strong>
             <ul style="font-size:13px;">
-              <li><code>MIN_CREDITS</code> = <strong>9 hrs</strong> (MinCreditRule)</li>
-              <li><code>MAX_CREDITS</code> = <strong>18 hrs</strong> (MaxCreditRule)</li>
-              <li><code>PROBATION_GPA_CAP</code> = <strong>GPA &lt; 2.0 → max 12 hrs</strong> (GpaLoadRule)</li>
+              <li><code>MIN_CREDITS</code> = <strong>9 hrs</strong> (Minimum full-time load)</li>
+              <li><code>MAX_CREDITS</code> = <strong>18 hrs</strong> (Maximum semester load)</li>
+              <li><code>PROBATION_GPA_CAP</code> = <strong>GPA &lt; 2.0 → max 12 hrs</strong></li>
             </ul>
-            <button class="m-btn red" onclick="flash('✕ Conflict with MAX_CREDITS (18): minimum credits (21) cannot exceed maximum!')">Test Rule Conflict Detection (FR-22.3)</button>
-            <button class="m-btn ghost" data-goto="adm-reports" onclick="go('adm-reports')">Proceed to Reports (FR-24) →</button>
+            <button class="m-btn red" onclick="flash('✕ Conflict with MAX_CREDITS (18): minimum credits (21) cannot exceed maximum!')">Test Rule Conflict Detection</button>
+            <button class="m-btn ghost" data-goto="adm-reports" onclick="go('adm-reports')">Proceed to Reports →</button>
           </div>
         `);
       }
 
-      return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Generate Academic Reports & Export (FR-24)', 'SS-12 Reporting Service · Export Excel/CSV & PDF', `
+      return shell('Admin Portal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Academic Reports', 'Institutional Graduation Forecasts & Course-Demand Exports', `
         <div class="cards-row">
           <div class="m-stat"><div class="lbl">Cohort Students</div><div class="val">2</div></div>
           <div class="m-stat green"><div class="lbl">On Track</div><div class="val">1 (50%)</div></div>
           <div class="m-stat red"><div class="lbl">Delayed</div><div class="val">1 (50%)</div></div>
         </div>
         <div class="m-card">
-          <strong>Bottleneck Course Demand (FR-24.2):</strong> <code>CSE201 Data Structures</code> (1 failed student causing +1 semester delay; high Spring-2027 seat demand).
+          <strong>Bottleneck Course Demand:</strong> <code>CSE201 Data Structures</code> (1 failed student causing +1 semester delay; high Spring-2027 seat demand).
           <div style="margin-top:12px;display:flex;gap:10px;">
-            <button class="m-btn green" onclick="flash('✓ Exported DegreePath_Report.csv (Excel)!')">Export Excel / CSV (FR-24.3)</button>
-            <button class="m-btn" onclick="flash('✓ Exported DegreePath_Report.pdf!')">Export PDF (FR-24.3)</button>
+            <button class="m-btn green" onclick="flash('✓ Exported DegreePath_Report.csv (Excel)!')">Export Excel / CSV</button>
+            <button class="m-btn" onclick="flash('✓ Exported DegreePath_Report.pdf!')">Export PDF</button>
           </div>
         </div>
       `);

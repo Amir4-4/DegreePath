@@ -2,15 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { api } from '../api';
 
 const TABS = [
-  { id: 'progress',  label: '1. Academic Progress (FR-04)' },
-  { id: 'profile',   label: '2. My Profile & Track (FR-02)' },
-  { id: 'records',   label: '3. Academic Records (FR-03)' },
-  { id: 'offerings', label: '4. Curriculum & Offerings (FR-07/08)' },
-  { id: 'planner',   label: '5. Generate Study Plan (FR-09..12)' },
-  { id: 'myplans',   label: '6. My Saved Plans (FR-11)' },
-  { id: 'grad',      label: '7. Graduation & Delays (FR-13/14)' },
-  { id: 'whatif',    label: '8. What-If Scenarios (FR-15/16)' },
-  { id: 'inbox',     label: '9. Notifications & Account (FR-20/01)' }
+  { id: 'progress',  label: 'Academic Progress' },
+  { id: 'profile',   label: 'My Profile & Track' },
+  { id: 'records',   label: 'Academic Records' },
+  { id: 'offerings', label: 'Curriculum & Offerings' },
+  { id: 'planner',   label: 'Generate Study Plan' },
+  { id: 'myplans',   label: 'My Saved Plans' },
+  { id: 'grad',      label: 'Graduation & Delays' },
+  { id: 'whatif',    label: 'What-If Scenarios' },
+  { id: 'inbox',     label: 'Notifications & Account' }
 ];
 
 export default function StudentPortal({ user, onLogout }) {
@@ -111,7 +111,7 @@ export default function StudentPortal({ user, onLogout }) {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand-box">
-          <span className="brand-badge">IStudentPortal</span>
+          <span className="brand-badge">Student Portal</span>
           <h2 className="brand-title">DegreePath</h2>
           <div className="brand-sub">Alamein International University</div>
         </div>
@@ -168,12 +168,12 @@ export default function StudentPortal({ user, onLogout }) {
             </div>
           )}
 
-          {/* ==================== TAB 1: PROGRESS (FR-04) ==================== */}
+          {/* ==================== TAB 1: PROGRESS ==================== */}
           {tab === 'progress' && progress && (
             <>
               <div className="grid-4">
                 <div className="stat-card green">
-                  <div className="stat-label">Completion (FR-04.4)</div>
+                  <div className="stat-label">Degree Completion</div>
                   <div className="stat-value">{progress.percentage}%</div>
                   <div className="stat-note">{progress.earnedCredits} of {progress.requiredCredits} credit hours</div>
                 </div>
@@ -183,7 +183,7 @@ export default function StudentPortal({ user, onLogout }) {
                   <div className="stat-note">4.00 grading scale</div>
                 </div>
                 <div className="stat-card">
-                  <div className="stat-label">Remaining Credits (FR-04.2)</div>
+                  <div className="stat-label">Remaining Credits</div>
                   <div className="stat-value">{progress.remainingCredits} hrs</div>
                   <div className="stat-note">{progress.remainingRequirements.length} required/track courses left</div>
                 </div>
@@ -195,7 +195,7 @@ export default function StudentPortal({ user, onLogout }) {
               </div>
 
               <div className="card">
-                <h3>Degree Completion Bar</h3>
+                <h3>Degree Completion Progress</h3>
                 <div className="progress-track">
                   <div className="progress-fill" style={{ width: `${progress.percentage}%` }} />
                 </div>
@@ -216,7 +216,7 @@ export default function StudentPortal({ user, onLogout }) {
 
               <div className="grid-2">
                 <div className="card">
-                  <h3>Completed Requirements — FR-04.1 ({progress.completedRequirements.length})</h3>
+                  <h3>Completed Requirements ({progress.completedRequirements.length})</h3>
                   <table className="data-table">
                     <thead><tr><th>Code</th><th>Course Name</th><th>Type</th><th>Credits</th></tr></thead>
                     <tbody>
@@ -233,7 +233,7 @@ export default function StudentPortal({ user, onLogout }) {
                 </div>
 
                 <div className="card">
-                  <h3>Remaining Missing Requirements — FR-04.2 ({progress.remainingRequirements.length})</h3>
+                  <h3>Remaining Missing Requirements ({progress.remainingRequirements.length})</h3>
                   <table className="data-table">
                     <thead><tr><th>Code</th><th>Course Name</th><th>Type</th><th>Credits</th></tr></thead>
                     <tbody>
@@ -252,10 +252,10 @@ export default function StudentPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 2: PROFILE (FR-02) ==================== */}
+          {/* ==================== TAB 2: PROFILE ==================== */}
           {tab === 'profile' && profile && (
             <div className="card">
-              <h3>Student Profile &amp; Degree Program (FR-02.1 – FR-02.3)</h3>
+              <h3>Student Profile &amp; Degree Program</h3>
               <div className="grid-3" style={{ marginTop: 12 }}>
                 <div className="stat-card"><div className="stat-label">University ID</div><div className="stat-value" style={{ fontSize: 20 }}>{profile.university_id}</div></div>
                 <div className="stat-card"><div className="stat-label">Degree Program</div><div className="stat-value" style={{ fontSize: 17 }}>{profile.programName}</div></div>
@@ -268,7 +268,7 @@ export default function StudentPortal({ user, onLogout }) {
                   try {
                     await api.put(`/api/student/${studentId}/profile`, { phone: editPhone, track: editTrack });
                     await refreshAll();
-                    notify('Profile and academic track updated in D2 Student DB!');
+                    notify('Profile and academic track updated successfully!');
                   } catch (err) {
                     notify(err.message, true);
                   }
@@ -286,11 +286,11 @@ export default function StudentPortal({ user, onLogout }) {
                 </div>
                 <div className="form-row">
                   <div className="field">
-                    <label>Phone Number (FR-02.2)</label>
+                    <label>Phone Number</label>
                     <input value={editPhone} onChange={e => setEditPhone(e.target.value)} placeholder="+20 100 ..." />
                   </div>
                   <div className="field">
-                    <label>Academic Track (FR-02.3)</label>
+                    <label>Academic Track</label>
                     <select value={editTrack} onChange={e => setEditTrack(e.target.value)}>
                       <option value="Software Systems">Software Systems</option>
                       <option value="AI & Data Science">AI &amp; Data Science</option>
@@ -302,13 +302,13 @@ export default function StudentPortal({ user, onLogout }) {
             </div>
           )}
 
-          {/* ==================== TAB 3: RECORDS (FR-03) ==================== */}
+          {/* ==================== TAB 3: RECORDS ==================== */}
           {tab === 'records' && (
             <>
               <div className="card">
-                <h3>Add Completed Course to Academic Record (FR-03.2)</h3>
+                <h3>Add Completed Course to Academic Record</h3>
                 <p style={{ marginTop: 0, fontSize: 13, color: '#52627a' }}>
-                  Validated by <code>RecordManager</code> using SOLID <code>IRecordRule</code> classes (<code>CourseCodeRule</code>, <code>SemesterFormatRule</code>, <code>GradeScaleRule</code>) and <code>ICatalog.existsCourse()</code>.
+                  Select a catalog course, the semester in which it was completed, and your earned grade to update your academic history and degree progress.
                 </p>
                 <form
                   className="form-row"
@@ -317,7 +317,7 @@ export default function StudentPortal({ user, onLogout }) {
                     try {
                       await api.post(`/api/student/${studentId}/records`, newRec);
                       await refreshAll();
-                      notify(`Saved ${newRec.courseCode} (${newRec.grade}) in D2 Student DB and recalculated progress!`);
+                      notify(`Saved ${newRec.courseCode} (${newRec.grade}) and recalculated academic progress!`);
                     } catch (err) {
                       notify(err.message, true);
                     }
@@ -338,7 +338,7 @@ export default function StudentPortal({ user, onLogout }) {
                     </select>
                   </div>
                   <div className="field">
-                    <label>Grade (FR-03.3)</label>
+                    <label>Grade</label>
                     <select value={newRec.grade} onChange={e => setNewRec({ ...newRec, grade: e.target.value })}>
                       {['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'D', 'F'].map(g => <option key={g} value={g}>{g}</option>)}
                     </select>
@@ -348,10 +348,10 @@ export default function StudentPortal({ user, onLogout }) {
               </div>
 
               <div className="card">
-                <h3>Completed Course History — FR-03.1 ({records.length} courses)</h3>
+                <h3>Completed Course History ({records.length} courses)</h3>
                 <table className="data-table">
                   <thead>
-                    <tr><th>Code</th><th>Course Name</th><th>Semester</th><th>Credits</th><th>Grade</th><th>Update Grade (FR-03.3)</th></tr>
+                    <tr><th>Code</th><th>Course Name</th><th>Semester</th><th>Credits</th><th>Grade</th><th>Update Grade</th></tr>
                   </thead>
                   <tbody>
                     {records.map(r => (
@@ -388,11 +388,11 @@ export default function StudentPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 4: CURRICULUM & OFFERINGS (FR-07.4, FR-08.4) ==================== */}
+          {/* ==================== TAB 4: CURRICULUM & OFFERINGS ==================== */}
           {tab === 'offerings' && (
             <>
               <div className="card">
-                <h3>Degree Program Requirements — FR-07.4 ({program?.name} · {program?.total_credits} Credit Hours)</h3>
+                <h3>Degree Program Requirements ({program?.name} · {program?.total_credits} Credit Hours)</h3>
                 <table className="data-table">
                   <thead><tr><th>Code</th><th>Course Name</th><th>Category</th><th>Track</th><th>Credits</th><th>Prerequisites</th></tr></thead>
                   <tbody>
@@ -415,7 +415,7 @@ export default function StudentPortal({ user, onLogout }) {
 
               <div className="card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                  <h3 style={{ margin: 0 }}>Semester Course Offerings &amp; Available Seats (FR-08.4)</h3>
+                  <h3 style={{ margin: 0 }}>Semester Course Offerings &amp; Available Seats</h3>
                   <select value={offeringsTerm} onChange={e => setOfferingsTerm(e.target.value)} style={{ padding: '6px 12px', borderRadius: 7 }}>
                     {semesters.filter(s => s.term_order > 3).map(s => (
                       <option key={s.semester_id} value={s.semester_id}>{s.name} ({s.semester_id})</option>
@@ -445,13 +445,13 @@ export default function StudentPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 5: GENERATE STUDY PLAN (FR-09, FR-10, FR-12) ==================== */}
+          {/* ==================== TAB 5: GENERATE STUDY PLAN ==================== */}
           {tab === 'planner' && (
             <>
               <div className="card">
-                <h3>Automatic Study Plan Generator (SS-05 Plan Generation Service — FR-09 &amp; FR-10)</h3>
+                <h3>Automatic Study Plan Generator</h3>
                 <p style={{ marginTop: 0, fontSize: 13, color: '#52627a' }}>
-                  <code>ScheduleManager</code> filters remaining requirements via <code>EligibilityManager</code> and enforces SOLID <code>PrerequisiteConstraint</code>, <code>OfferingConstraint</code>, and <code>CreditLimitConstraint</code>.
+                  Builds a semester-by-semester roadmap from your remaining degree requirements while respecting course prerequisites, semester offerings, and credit-hour limits.
                 </p>
                 <div className="form-row">
                   <div className="field">
@@ -494,13 +494,13 @@ export default function StudentPortal({ user, onLogout }) {
                       try {
                         const alts = await api.get(`/api/planning/alternatives/${studentId}`);
                         setAlternatives(alts);
-                        notify(`Generated ${alts.length} valid alternative plan variants (FR-12)!`);
+                        notify(`Generated ${alts.length} valid alternative plan variants!`);
                       } catch (err) {
                         notify(err.message, true);
                       }
                     }}
                   >
-                    Generate Alternatives (FR-12)
+                    Generate Alternatives
                   </button>
                 </div>
 
@@ -508,7 +508,7 @@ export default function StudentPortal({ user, onLogout }) {
                   <div style={{ marginTop: 16, borderTop: '1px solid #e2e8f0', paddingTop: 16 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
                       <div>
-                        <strong>Generated Plan Summary (FR-09.4):</strong> {generatedDraft.totalCredits} total credits across {generatedDraft.semesters.length} semesters · Credit limits: {generatedDraft.creditLimits.minCredits}–{generatedDraft.creditLimits.maxCredits} hrs/sem
+                        <strong>Generated Plan Summary:</strong> {generatedDraft.totalCredits} total credits across {generatedDraft.semesters.length} semesters · Credit limits: {generatedDraft.creditLimits.minCredits}–{generatedDraft.creditLimits.maxCredits} hrs/sem
                       </div>
                       <div style={{ display: 'flex', gap: 8 }}>
                         <input
@@ -527,13 +527,13 @@ export default function StudentPortal({ user, onLogout }) {
                                 semesters: generatedDraft.semesters
                               });
                               await refreshAll();
-                              notify('Study plan validated and saved to D5 Plan DB! View it in "My Saved Plans".');
+                              notify('Study plan validated and saved! View it in "My Saved Plans".');
                             } catch (err) {
                               notify(err.message, true);
                             }
                           }}
                         >
-                          Save Plan (FR-11.4)
+                          Save Plan
                         </button>
                       </div>
                     </div>
@@ -566,7 +566,7 @@ export default function StudentPortal({ user, onLogout }) {
 
               {alternatives.length > 0 && (
                 <div className="card">
-                  <h3>Alternative Study Plan Variants — FR-12.1 to FR-12.4</h3>
+                  <h3>Alternative Study Plan Variants</h3>
                   {alternatives.map((alt, i) => (
                     <div key={i} style={{ padding: 14, border: '1px solid #dbe3ef', borderRadius: 9, marginBottom: 12 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -589,7 +589,7 @@ export default function StudentPortal({ user, onLogout }) {
                             }
                           }}
                         >
-                          Save This Alternative (FR-12.4)
+                          Save This Alternative
                         </button>
                       </div>
                       <div className="sem-grid">
@@ -607,11 +607,11 @@ export default function StudentPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 6: MY SAVED PLANS (FR-11) ==================== */}
+          {/* ==================== TAB 6: MY SAVED PLANS ==================== */}
           {tab === 'myplans' && (
             <div className="card">
-              <h3>My Saved Study Plans — Edit, Revalidate &amp; Submit to Advisor (FR-11.1 – FR-11.6)</h3>
-              {savedPlans.length === 0 && <p>No saved study plans yet. Generate and save one in Tab 5.</p>}
+              <h3>My Saved Study Plans</h3>
+              {savedPlans.length === 0 && <p>No saved study plans yet. Generate and save one in Generate Study Plan.</p>}
               {savedPlans.map(plan => {
                 const isLocked = plan.status === 'SUBMITTED';
                 const isEditing = editingPlanId === plan.planId;
@@ -632,7 +632,7 @@ export default function StudentPortal({ user, onLogout }) {
                         {!isLocked && (
                           <>
                             <button className="btn btn-outline btn-sm" onClick={() => setEditingPlanId(isEditing ? null : plan.planId)}>
-                              {isEditing ? 'Done Editing' : 'Edit Courses (FR-11.2)'}
+                              {isEditing ? 'Done Editing' : 'Edit Courses'}
                             </button>
                             <button
                               className="btn btn-primary btn-sm"
@@ -640,13 +640,13 @@ export default function StudentPortal({ user, onLogout }) {
                                 try {
                                   await api.post(`/api/planning/plans/${plan.planId}/submit`);
                                   await refreshAll();
-                                  notify(`Plan "${plan.name}" submitted to your Academic Advisor! Editing is now locked until decision (FR-11.6).`);
+                                  notify(`Plan "${plan.name}" submitted to your Academic Advisor! Editing is locked until your advisor reviews it.`);
                                 } catch (err) {
                                   notify(err.message, true);
                                 }
                               }}
                             >
-                              Submit to Advisor (FR-11.6)
+                              Submit to Advisor
                             </button>
                             <button
                               className="btn btn-crimson btn-sm"
@@ -664,7 +664,7 @@ export default function StudentPortal({ user, onLogout }) {
                             </button>
                           </>
                         )}
-                        {isLocked && <span className="badge badge-info">Locked pending Advisor review (FR-11.6)</span>}
+                        {isLocked && <span className="badge badge-info">Locked pending Advisor review</span>}
                       </div>
                     </div>
 
@@ -690,7 +690,7 @@ export default function StudentPortal({ user, onLogout }) {
                           </select>
                         </div>
                         <div className="field">
-                          <label>Add Course (Auto-revalidates FR-11.3 &amp; FR-10.4)</label>
+                          <label>Add Course (Auto-revalidates prerequisites &amp; credit limits)</label>
                           <select value={addCourseToPlan.code} onChange={e => setAddCourseToPlan({ ...addCourseToPlan, code: e.target.value })}>
                             {catalog.map(c => <option key={c.code} value={c.code}>{c.code} — {c.name}</option>)}
                           </select>
@@ -753,25 +753,25 @@ export default function StudentPortal({ user, onLogout }) {
             </div>
           )}
 
-          {/* ==================== TAB 7: GRADUATION & DELAYS (FR-13 & FR-14) ==================== */}
+          {/* ==================== TAB 7: GRADUATION & DELAYS ==================== */}
           {tab === 'grad' && gradInfo && (
             <>
               <div className="grid-4">
                 <div className="stat-card"><div className="stat-label">Expected Graduation</div><div className="stat-value">{gradInfo.expectedSemester}</div></div>
                 <div className={`stat-card ${gradInfo.delayed ? 'crimson' : 'green'}`}>
-                  <div className="stat-label">Predicted Graduation (FR-13.3)</div>
+                  <div className="stat-label">Predicted Graduation</div>
                   <div className="stat-value">{gradInfo.predictedSemester}</div>
                 </div>
                 <div className="stat-card"><div className="stat-label">Remaining Semesters</div><div className="stat-value">{gradInfo.remainingSemesters}</div></div>
                 <div className={`stat-card ${gradInfo.delayed ? 'crimson' : 'green'}`}>
-                  <div className="stat-label">Delay Status (FR-14.1)</div>
+                  <div className="stat-label">Graduation Status</div>
                   <div className="stat-value" style={{ fontSize: 19 }}>{gradInfo.statusLabel}</div>
                 </div>
               </div>
 
               <div className="card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <h3>Delay Diagnosis — SOLID IDelayRule Engine (FR-14.2)</h3>
+                  <h3>Graduation Delay Analysis</h3>
                   <button className="btn btn-primary btn-sm" onClick={refreshAll}>Re-run Simulation</button>
                 </div>
                 {gradInfo.reasons.length === 0 ? (
@@ -788,7 +788,7 @@ export default function StudentPortal({ user, onLogout }) {
               </div>
 
               <div className="card">
-                <h3>Simulated Remaining Semesters to Graduation (FR-13.2 &amp; FR-13.3)</h3>
+                <h3>Simulated Remaining Semesters to Graduation</h3>
                 <div className="sem-grid">
                   {gradInfo.roadmap.map(sem => (
                     <div key={sem.term} className="sem-box">
@@ -806,11 +806,11 @@ export default function StudentPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 8: WHAT-IF SCENARIOS & COMPARISON (FR-15 & FR-16) ==================== */}
+          {/* ==================== TAB 8: WHAT-IF SCENARIOS & COMPARISON ==================== */}
           {tab === 'whatif' && (
             <>
               <div className="card">
-                <h3>Run Hypothetical What-If Scenario (FR-15.1 – FR-15.4)</h3>
+                <h3>Run Hypothetical What-If Scenario</h3>
                 <p style={{ marginTop: 0, fontSize: 13, color: '#52627a' }}>
                   Runs on an isolated copy of your academic record — your real courses, grades, and saved plans are never modified.
                 </p>
@@ -818,10 +818,10 @@ export default function StudentPortal({ user, onLogout }) {
                   <div className="field">
                     <label>Scenario Type</label>
                     <select value={scnInput.changeType} onChange={e => setScnInput({ ...scnInput, changeType: e.target.value })}>
-                      <option value="CREDIT_LOAD">Change Semester Credit Load (FR-15.1)</option>
-                      <option value="RETAKE_COURSE">Retake Failed / Completed Course (FR-15.4)</option>
-                      <option value="ADD_COURSE">Add Extra Elective Course (FR-15.1)</option>
-                      <option value="CHANGE_TRACK">Switch Academic Track (FR-15.4)</option>
+                      <option value="CREDIT_LOAD">Change Semester Credit Load</option>
+                      <option value="RETAKE_COURSE">Retake Failed / Completed Course</option>
+                      <option value="ADD_COURSE">Add Extra Elective Course</option>
+                      <option value="CHANGE_TRACK">Switch Academic Track</option>
                     </select>
                   </div>
 
@@ -898,13 +898,13 @@ export default function StudentPortal({ user, onLogout }) {
                             try {
                               await api.post('/api/scenarios', { studentId, name: scnName, input: scnInput });
                               await refreshAll();
-                              notify('Saved scenario to D7 Scenario DB!');
+                              notify('Saved scenario to your account!');
                             } catch (err) {
                               notify(err.message, true);
                             }
                           }}
                         >
-                          Save Scenario (FR-15.3)
+                          Save Scenario
                         </button>
                       </div>
                     </div>
@@ -913,10 +913,10 @@ export default function StudentPortal({ user, onLogout }) {
               </div>
 
               <div className="card">
-                <h3>Compare Saved Scenarios Side by Side (FR-16.1 &amp; FR-16.2)</h3>
+                <h3>Compare Saved Scenarios Side by Side</h3>
                 <div className="form-row">
                   <div className="field">
-                    <label>Student Priority (FR-16.2)</label>
+                    <label>Comparison Priority</label>
                     <select value={cmpPriority} onChange={e => setCmpPriority(e.target.value)}>
                       <option value="EARLIEST_GRADUATION">Graduate Earlier (Minimum Semesters)</option>
                       <option value="LIGHTER_LOAD">Lighter Semester Credit Workload</option>
@@ -995,11 +995,11 @@ export default function StudentPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 9: INBOX & PASSWORD (FR-20.4 & FR-01.3) ==================== */}
+          {/* ==================== TAB 9: INBOX & PASSWORD ==================== */}
           {tab === 'inbox' && (
             <div className="grid-2">
               <div className="card">
-                <h3>Notifications Inbox — Alerts, Decisions &amp; Feedback (FR-20.4)</h3>
+                <h3>Notifications Inbox — Alerts, Decisions &amp; Feedback</h3>
                 {inbox.length === 0 && <p>No notifications yet.</p>}
                 {inbox.map(n => (
                   <div key={n.notification_id} style={{ padding: 12, border: '1px solid #dbe3ef', borderRadius: 8, marginBottom: 10, background: n.unread ? '#eff6ff' : '#fff' }}>
@@ -1026,14 +1026,14 @@ export default function StudentPortal({ user, onLogout }) {
               </div>
 
               <div className="card">
-                <h3>Change Account Password (FR-01.3)</h3>
+                <h3>Change Account Password</h3>
                 <form
                   onSubmit={async e => {
                     e.preventDefault();
                     try {
                       await api.put('/api/auth/password', pwForm);
                       setPwForm({ oldPassword: '', newPassword: '' });
-                      notify('Password updated and stored as salted hash!');
+                      notify('Password updated successfully!');
                     } catch (err) {
                       notify(err.message, true);
                     }

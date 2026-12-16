@@ -228,24 +228,24 @@ app.get('/api/reports/:reportId/export.csv', requireAuth, (req, res) => {
 // Live Database Inspector endpoint (Shows D1..D11 live SQLite rows for the Demo Video!)
 app.get('/api/db/inspect', requireAuth, wrap(req => {
   const tables = [
-    { store: 'D1', table: 'd1_users',                label: 'D1 Auth DB — Users (passwords salted/hashed)' },
-    { store: 'D2', table: 'd2_student_profiles',     label: 'D2 Student DB — Student Profiles' },
-    { store: 'D2', table: 'd2_course_records',       label: 'D2 Student DB — Academic Course Records' },
-    { store: 'D3', table: 'd3_courses',              label: 'D3 Catalog DB — Courses' },
-    { store: 'D3', table: 'd3_prerequisites',        label: 'D3 Catalog DB — Prerequisite Graph Edges' },
-    { store: 'D4', table: 'd4_program_requirements', label: 'D4 Requirements DB — Degree Requirements' },
-    { store: 'D4', table: 'd4_sections',             label: 'D4 Requirements DB — Semester Sections' },
-    { store: 'D5', table: 'd5_study_plans',          label: 'D5 Plan DB — Saved & Submitted Study Plans' },
-    { store: 'D6', table: 'd6_predictions',          label: 'D6 Prediction DB — Graduation Predictions' },
-    { store: 'D7', table: 'd7_scenarios',            label: 'D7 Scenario DB — What-If Scenarios' },
-    { store: 'D8', table: 'd8_plan_decisions',       label: 'D8 Advising DB — Advisor Decisions' },
-    { store: 'D8', table: 'd8_plan_feedback',        label: 'D8 Advising DB — Plan Feedback' },
-    { store: 'D9', table: 'd9_alerts',               label: 'D9 Notification DB — Academic Alerts' },
-    { store: 'D9', table: 'd9_notifications',        label: 'D9 Notification DB — Email Outbox & Student Inbox' },
-    { store: 'D10',table: 'd10_academic_rules',      label: 'D10 Admin DB — Academic Rules' },
-    { store: 'D10',table: 'd10_semesters',           label: 'D10 Admin DB — Academic Semesters' },
-    { store: 'D10',table: 'd10_audit_logs',          label: 'D10 Admin DB — Audit Logs' },
-    { store: 'D11',table: 'd11_generated_reports',   label: 'D11 Report DB — Generated Reports' }
+    { store: 'D1', table: 'd1_users',                label: 'Users (passwords salted/hashed)' },
+    { store: 'D2', table: 'd2_student_profiles',     label: 'Student Profiles' },
+    { store: 'D2', table: 'd2_course_records',       label: 'Academic Course Records' },
+    { store: 'D3', table: 'd3_courses',              label: 'Course Catalog' },
+    { store: 'D3', table: 'd3_prerequisites',        label: 'Prerequisite Graph Edges' },
+    { store: 'D4', table: 'd4_program_requirements', label: 'Degree Program Requirements' },
+    { store: 'D4', table: 'd4_sections',             label: 'Semester Sections' },
+    { store: 'D5', table: 'd5_study_plans',          label: 'Saved & Submitted Study Plans' },
+    { store: 'D6', table: 'd6_predictions',          label: 'Graduation Predictions' },
+    { store: 'D7', table: 'd7_scenarios',            label: 'What-If Scenarios' },
+    { store: 'D8', table: 'd8_plan_decisions',       label: 'Advisor Plan Decisions' },
+    { store: 'D8', table: 'd8_plan_feedback',        label: 'Advisor Plan Feedback' },
+    { store: 'D9', table: 'd9_alerts',               label: 'Academic Alerts' },
+    { store: 'D9', table: 'd9_notifications',        label: 'Email Outbox & Student Inbox' },
+    { store: 'D10',table: 'd10_academic_rules',      label: 'Academic Rules' },
+    { store: 'D10',table: 'd10_semesters',           label: 'Academic Semesters' },
+    { store: 'D10',table: 'd10_audit_logs',          label: 'Administrator Audit Logs' },
+    { store: 'D11',table: 'd11_generated_reports',   label: 'Generated Academic Reports' }
   ];
   const selected = req.query.table || 'd2_course_records';
   const valid = tables.find(t => t.table === selected) || tables[2];

@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { api } from '../api';
 
 const TABS = [
-  { id: 'students', label: '1. Assigned Students & Monitor (FR-17/19)' },
-  { id: 'reviews',  label: '2. Review Study Plans (FR-18)' },
-  { id: 'alerts',   label: '3. Academic Alerts & Retry (FR-20)' },
-  { id: 'account',  label: '4. Account Settings (FR-01.3)' }
+  { id: 'students', label: 'Assigned Students & Monitor' },
+  { id: 'reviews',  label: 'Review Study Plans' },
+  { id: 'alerts',   label: 'Academic Alerts' },
+  { id: 'account',  label: 'Account Settings' }
 ];
 
 export default function AdvisorPortal({ user, onLogout }) {
@@ -54,7 +54,7 @@ export default function AdvisorPortal({ user, onLogout }) {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand-box">
-          <span className="brand-badge">IAdvisorPortal</span>
+          <span className="brand-badge">Advisor Portal</span>
           <h2 className="brand-title">DegreePath</h2>
           <div className="brand-sub">Academic Advising Console</div>
         </div>
@@ -85,7 +85,7 @@ export default function AdvisorPortal({ user, onLogout }) {
         <header className="topbar">
           <div>
             <h1>{TABS.find(t => t.id === tab)?.label}</h1>
-            <div className="topbar-sub">SS-09 Advising Service &amp; SS-10 Notification Service</div>
+            <div className="topbar-sub">Alamein International University · Academic Advising &amp; Student Guidance</div>
           </div>
           <a href="/prototype/index.html" target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">
             UI Prototype
@@ -100,12 +100,12 @@ export default function AdvisorPortal({ user, onLogout }) {
             </div>
           )}
 
-          {/* ==================== TAB 1: ASSIGNED STUDENTS & MONITORING (FR-17 & FR-19) ==================== */}
+          {/* ==================== TAB 1: ASSIGNED STUDENTS & MONITORING ==================== */}
           {tab === 'students' && (
             <>
               <div className="grid-3">
-                <div className="stat-card"><div className="stat-label">Assigned Students (FR-17.2)</div><div className="stat-value">{students.length}</div></div>
-                <div className="stat-card crimson"><div className="stat-label">At-Risk / Delayed (FR-19.3)</div><div className="stat-value">{students.filter(s => s.prediction?.delayed).length}</div></div>
+                <div className="stat-card"><div className="stat-label">Assigned Students</div><div className="stat-value">{students.length}</div></div>
+                <div className="stat-card crimson"><div className="stat-label">At-Risk / Delayed</div><div className="stat-value">{students.filter(s => s.prediction?.delayed).length}</div></div>
                 <div className="stat-card green"><div className="stat-label">Pending Plan Reviews</div><div className="stat-value">{submittedCount}</div></div>
               </div>
 
@@ -135,15 +135,15 @@ export default function AdvisorPortal({ user, onLogout }) {
                   </div>
 
                   <div className="grid-4" style={{ marginTop: 12, marginBottom: 8 }}>
-                    <div className="stat-card"><div className="stat-label">Earned Credits (FR-19.2)</div><div className="stat-value" style={{ fontSize: 19 }}>{s.progress.earnedCredits} / {s.progress.requiredCredits}</div></div>
+                    <div className="stat-card"><div className="stat-label">Earned Credits</div><div className="stat-value" style={{ fontSize: 19 }}>{s.progress.earnedCredits} / {s.progress.requiredCredits}</div></div>
                     <div className="stat-card"><div className="stat-label">Completion %</div><div className="stat-value" style={{ fontSize: 19 }}>{s.progress.percentage}%</div></div>
                     <div className="stat-card"><div className="stat-label">GPA</div><div className="stat-value" style={{ fontSize: 19 }}>{s.progress.gpa}</div></div>
-                    <div className="stat-card"><div className="stat-label">Failed Courses (FR-19.1)</div><div className="stat-value" style={{ fontSize: 19 }}>{s.progress.failedCourses.map(f => f.course_code).join(', ') || 'None'}</div></div>
+                    <div className="stat-card"><div className="stat-label">Failed Courses</div><div className="stat-value" style={{ fontSize: 19 }}>{s.progress.failedCourses.map(f => f.course_code).join(', ') || 'None'}</div></div>
                   </div>
 
                   {s.prediction?.reasons?.length > 0 && (
                     <div style={{ background: '#fff5f5', border: '1px solid #fecaca', borderRadius: 8, padding: 10, fontSize: 13, color: '#991b1b' }}>
-                      <strong>Flagged Delay Reasons (FR-19.3):</strong>
+                      <strong>Flagged Delay Reasons:</strong>
                       {s.prediction.reasons.map((r, idx) => <div key={idx}>• [{r.category}] {r.explanation}</div>)}
                     </div>
                   )}
@@ -152,10 +152,10 @@ export default function AdvisorPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 2: REVIEW STUDY PLANS (FR-18) ==================== */}
+          {/* ==================== TAB 2: REVIEW STUDY PLANS ==================== */}
           {tab === 'reviews' && (
             <div className="card">
-              <h3>Submitted &amp; Reviewed Student Study Plans (Read-Only View — FR-18.1 to FR-18.3)</h3>
+              <h3>Submitted &amp; Reviewed Student Study Plans (Read-Only View)</h3>
               {plans.length === 0 && <p>No study plans from assigned students.</p>}
               {plans.map(plan => (
                 <div key={plan.planId} style={{ border: '1px solid #cbd5e1', borderRadius: 10, padding: 16, marginBottom: 18 }}>
@@ -177,13 +177,13 @@ export default function AdvisorPortal({ user, onLogout }) {
                           try {
                             const res = await api.post(`/api/advising/plans/${plan.planId}/approve`);
                             await refreshAll();
-                            notify(`Plan APPROVED! Student notified via Notification Service (${res.notification.deliveryStatus}).`);
+                            notify(`Plan approved! Student notified by email and inbox (${res.notification.deliveryStatus}).`);
                           } catch (err) {
                             notify(err.message, true);
                           }
                         }}
                       >
-                        ✓ Approve Plan (FR-18.2)
+                        ✓ Approve Plan
                       </button>
                     )}
                   </div>
@@ -205,7 +205,7 @@ export default function AdvisorPortal({ user, onLogout }) {
                   {plan.status === 'SUBMITTED' && (
                     <div className="form-row" style={{ marginTop: 12 }}>
                       <div className="field">
-                        <label>Rejection Reason (Required if rejecting — FR-18.2)</label>
+                        <label>Rejection Reason (Required when rejecting a plan)</label>
                         <input
                           value={rejectReasons[plan.planId] || ''}
                           onChange={e => setRejectReasons({ ...rejectReasons, [plan.planId]: e.target.value })}
@@ -220,7 +220,7 @@ export default function AdvisorPortal({ user, onLogout }) {
                               reason: rejectReasons[plan.planId] || ''
                             });
                             await refreshAll();
-                            notify(`Plan REJECTED with reason. Student notified (${res.notification.deliveryStatus}).`);
+                            notify(`Plan returned for revision. Student notified (${res.notification.deliveryStatus}).`);
                           } catch (err) {
                             notify(err.message, true);
                           }
@@ -233,7 +233,7 @@ export default function AdvisorPortal({ user, onLogout }) {
 
                   <div className="form-row" style={{ marginTop: 10 }}>
                     <div className="field">
-                      <label>Advisor Guidance Feedback (FR-18.3)</label>
+                      <label>Advisor Guidance Feedback</label>
                       <input
                         value={feedbackTexts[plan.planId] || ''}
                         onChange={e => setFeedbackTexts({ ...feedbackTexts, [plan.planId]: e.target.value })}
@@ -249,7 +249,7 @@ export default function AdvisorPortal({ user, onLogout }) {
                           });
                           setFeedbackTexts({ ...feedbackTexts, [plan.planId]: '' });
                           await refreshAll();
-                          notify('Feedback saved in D8 Advising DB and dispatched to student inbox!');
+                          notify('Feedback saved and dispatched to the student inbox!');
                         } catch (err) {
                           notify(err.message, true);
                         }
@@ -263,11 +263,11 @@ export default function AdvisorPortal({ user, onLogout }) {
             </div>
           )}
 
-          {/* ==================== TAB 3: ALERTS & EMAIL RETRY (FR-20) ==================== */}
+          {/* ==================== TAB 3: ALERTS & EMAIL RETRY ==================== */}
           {tab === 'alerts' && (
             <>
               <div className="card">
-                <h3>Issue Academic Alert to Assigned Student (FR-20.1 &amp; FR-20.2)</h3>
+                <h3>Issue Academic Alert to Assigned Student</h3>
                 <form
                   className="form-row"
                   onSubmit={async e => {
@@ -277,8 +277,8 @@ export default function AdvisorPortal({ user, onLogout }) {
                       await refreshAll();
                       notify(
                         res.delivered
-                          ? `Alert ${res.alertId} saved in D9 Notification DB and emailed immediately (DELIVERED)!`
-                          : `Alert ${res.alertId} saved; email gateway failed so status is recorded as FAILED_RETRY for retry!`
+                          ? `Alert ${res.alertId} created and emailed immediately (DELIVERED)!`
+                          : `Alert ${res.alertId} saved; email delivery failed and is queued for automatic retry!`
                       );
                     } catch (err) {
                       notify(err.message, true);
@@ -308,7 +308,7 @@ export default function AdvisorPortal({ user, onLogout }) {
                 </form>
 
                 <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #e2e8f0', display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', fontSize: 13 }}>
-                  <strong>External Notification System Controls (FR-20.2 Retry Demo):</strong>
+                  <strong>Email Delivery Controls:</strong>
                   <label style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <input
                       type="checkbox"
@@ -317,25 +317,25 @@ export default function AdvisorPortal({ user, onLogout }) {
                         const val = e.target.checked;
                         setSimFail(val);
                         await api.post('/api/notifications/gateway-toggle', { simulateFailure: val });
-                        notify(val ? 'Simulated email gateway outage ON (new notifications record FAILED_RETRY)' : 'Email gateway restored ONLINE');
+                        notify(val ? 'Simulated email gateway outage ON (new notifications queue for retry)' : 'Email gateway restored ONLINE');
                       }}
                     />
-                    Simulate External Email Gateway Outage
+                    Simulate Email Gateway Outage
                   </label>
                   <button
                     className="btn btn-outline btn-sm"
                     onClick={async () => {
                       const r = await api.post('/api/notifications/retry');
-                      notify(`Retried ${r.attempted} failed notification(s); delivered ${r.delivered}.`);
+                      notify(`Retried ${r.attempted} pending notification(s); delivered ${r.delivered}.`);
                     }}
                   >
-                    Retry Failed Notifications (retryFailed)
+                    Retry Pending Emails
                   </button>
                 </div>
               </div>
 
               <div className="card">
-                <h3>Issued Academic Alerts — Track &amp; Update Status (FR-20.3)</h3>
+                <h3>Issued Academic Alerts — Track &amp; Update Status</h3>
                 <table className="data-table">
                   <thead><tr><th>Alert ID</th><th>Student</th><th>Category</th><th>Reason</th><th>Status</th><th>Update Status</th></tr></thead>
                   <tbody>
@@ -376,14 +376,14 @@ export default function AdvisorPortal({ user, onLogout }) {
           {/* ==================== TAB 4: ACCOUNT SETTINGS ==================== */}
           {tab === 'account' && (
             <div className="card" style={{ maxWidth: 480 }}>
-              <h3>Change Advisor Password (FR-01.3)</h3>
+              <h3>Change Advisor Password</h3>
               <form
                 onSubmit={async e => {
                   e.preventDefault();
                   try {
                     await api.put('/api/auth/password', pwForm);
                     setPwForm({ oldPassword: '', newPassword: '' });
-                    notify('Password changed!');
+                    notify('Password changed successfully!');
                   } catch (err) {
                     notify(err.message, true);
                   }

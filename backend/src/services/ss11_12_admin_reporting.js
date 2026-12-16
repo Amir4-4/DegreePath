@@ -139,7 +139,7 @@ class AccountAdminManager {
   }
   _ensureAdmin(adminId) {
     if (this.auth.getRole(adminId) !== 'ADMINISTRATOR') {
-      throw new Error('Access denied: Administrator permission required (FR-21.3)');
+      throw new Error('Access denied: Administrator permission required');
     }
   }
   createUser(adminId, dto) {
@@ -261,12 +261,12 @@ class SemesterManager {
       throw new Error('Semester ID, name, start date and end date are required');
     }
     if (dto.endDate <= dto.startDate) {
-      throw new Error(`Invalid dates: semester end date (${dto.endDate}) must be after start date (${dto.startDate}) (FR-23.3)`);
+      throw new Error(`Invalid dates: semester end date (${dto.endDate}) must be after start date (${dto.startDate})`);
     }
     const regOpens = dto.regOpens || dto.startDate;
     const regCloses = dto.regCloses || dto.startDate;
     if (regCloses < regOpens || regCloses > dto.endDate) {
-      throw new Error(`Invalid registration period (${regOpens} to ${regCloses}): must close after opening and before semester ends (FR-23.3)`);
+      throw new Error(`Invalid registration period (${regOpens} to ${regCloses}): must close after opening and before semester ends`);
     }
 
     // Check date overlap against other semesters
@@ -274,7 +274,7 @@ class SemesterManager {
     for (const s of existing) {
       if (s.semester_id === dto.semesterId) continue;
       if (dto.startDate <= s.end_date && dto.endDate >= s.start_date) {
-        throw new Error(`Date conflict: ${dto.semesterId} (${dto.startDate}..${dto.endDate}) overlaps existing semester ${s.semester_id} (${s.start_date}..${s.end_date}) (FR-23.3)`);
+        throw new Error(`Date conflict: ${dto.semesterId} (${dto.startDate}..${dto.endDate}) overlaps existing semester ${s.semester_id} (${s.start_date}..${s.end_date})`);
       }
     }
 
@@ -307,7 +307,7 @@ class ReportingManager {
 
   generate(adminId, reportType = 'GRADUATION_SUMMARY', filter = {}) {
     if (this.auth.getRole(adminId) !== 'ADMINISTRATOR') {
-      throw new Error('Access denied: Administrator permission required to generate reports (FR-24)');
+      throw new Error('Access denied: Administrator permission required to generate reports');
     }
     let students = this.profiles.getAllStudents();
     if (filter.track && filter.track !== 'ALL') {

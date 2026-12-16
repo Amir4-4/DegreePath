@@ -199,7 +199,7 @@ class PredictionManager {
     const prof = this.profiles.getProfile(studentId);
     const allRecs = this.records.getRecords(studentId);
     if (!allRecs || allRecs.length === 0) {
-      throw new Error('Academic record is incomplete. Please add your completed courses first (FR-13.1).');
+      throw new Error('Academic record is incomplete. Please add your completed courses first.');
     }
 
     const completed = this.records.getCompletedCourses(studentId);
@@ -458,7 +458,7 @@ class ScenarioManager {
 
     const items = [baseItem, ...chosen];
     if (items.length < 2) {
-      throw new Error('Select at least one saved scenario to compare side by side with your baseline plan (FR-16.1)');
+      throw new Error('Select at least one saved scenario to compare side by side with your baseline plan');
     }
 
     let best = items[0];

@@ -2,13 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { api, getToken } from '../api';
 
 const TABS = [
-  { id: 'catalog',   label: '1. Catalog & Prerequisites (FR-05/06)' },
-  { id: 'reqs',      label: '2. Degree Reqs & Sections (FR-07/08)' },
-  { id: 'users',     label: '3. Users & Grade Fixes (FR-21/03)' },
-  { id: 'rules',     label: '4. Academic Rules (FR-22)' },
-  { id: 'semesters', label: '5. Semesters & Dates (FR-23)' },
-  { id: 'reports',   label: '6. Reports & Export (FR-24)' },
-  { id: 'live_db',   label: '7. Live SQLite DB Inspector (D1–D11)' }
+  { id: 'catalog',   label: 'Catalog & Prerequisites' },
+  { id: 'reqs',      label: 'Degree Requirements & Sections' },
+  { id: 'users',     label: 'Users & Grade Fixes' },
+  { id: 'rules',     label: 'Academic Rules' },
+  { id: 'semesters', label: 'Semesters & Dates' },
+  { id: 'reports',   label: 'Reports & Export' },
+  { id: 'live_db',   label: 'Database Inspector' }
 ];
 
 export default function AdminPortal({ user, onLogout }) {
@@ -87,7 +87,7 @@ export default function AdminPortal({ user, onLogout }) {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand-box">
-          <span className="brand-badge">IAdminPortal</span>
+          <span className="brand-badge">Admin Portal</span>
           <h2 className="brand-title">DegreePath</h2>
           <div className="brand-sub">University Administration</div>
         </div>
@@ -117,7 +117,7 @@ export default function AdminPortal({ user, onLogout }) {
         <header className="topbar no-print">
           <div>
             <h1>{TABS.find(t => t.id === tab)?.label}</h1>
-            <div className="topbar-sub">SS-03 Catalog · SS-04 Requirements · SS-11 Admin · SS-12 Reporting</div>
+            <div className="topbar-sub">Alamein International University · Curriculum, Academic Rules &amp; Institutional Reporting</div>
           </div>
           <a href="/prototype/index.html" target="_blank" rel="noreferrer" className="btn btn-outline btn-sm">
             UI Prototype
@@ -132,19 +132,19 @@ export default function AdminPortal({ user, onLogout }) {
             </div>
           )}
 
-          {/* ==================== TAB 1: CATALOG & PREREQUISITES (FR-05 & FR-06) ==================== */}
+          {/* ==================== TAB 1: CATALOG & PREREQUISITES ==================== */}
           {tab === 'catalog' && (
             <>
               <div className="grid-2">
                 <div className="card">
-                  <h3>Add New Course to Catalog (FR-05.1)</h3>
+                  <h3>Add New Course to Catalog</h3>
                   <form
                     onSubmit={async e => {
                       e.preventDefault();
                       try {
                         await api.post('/api/catalog/courses', courseForm);
                         await refreshAll();
-                        notify(`Added course ${courseForm.code} to D3 Catalog DB!`);
+                        notify(`Added course ${courseForm.code} to the Course Catalog!`);
                       } catch (err) {
                         notify(err.message, true);
                       }
@@ -163,9 +163,9 @@ export default function AdminPortal({ user, onLogout }) {
                 </div>
 
                 <div className="card">
-                  <h3>Edit Prerequisites — SOLID IGraphRule Check (FR-06.1 – FR-06.3)</h3>
+                  <h3>Edit Course Prerequisites</h3>
                   <p style={{ marginTop: 0, fontSize: 12.5, color: '#52627a' }}>
-                    Enforces <code>SelfReferenceRule</code> and <code>AcyclicGraphRule</code> in one atomic SQLite transaction. Try setting <code>CSE102</code> prerequisite to <code>CSE301</code> to test cycle rejection!
+                    Automatically prevents self-referencing courses and circular prerequisite chains before saving changes.
                   </p>
                   <form
                     onSubmit={async e => {
@@ -206,7 +206,7 @@ export default function AdminPortal({ user, onLogout }) {
               </div>
 
               <div className="card">
-                <h3>Course Catalog ({courses.length} courses — FR-05.3 blocks removing used courses; unused CSE375 can be removed)</h3>
+                <h3>Course Catalog ({courses.length} courses)</h3>
                 <table className="data-table">
                   <thead><tr><th>Code</th><th>Name</th><th>Dept</th><th>Credits</th><th>Prerequisites</th><th>Action</th></tr></thead>
                   <tbody>
@@ -230,7 +230,7 @@ export default function AdminPortal({ user, onLogout }) {
                               }
                             }}
                           >
-                            Remove (FR-05.3)
+                            Remove
                           </button>
                         </td>
                       </tr>
@@ -241,12 +241,12 @@ export default function AdminPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 2: REQUIREMENTS & SECTIONS (FR-07 & FR-08) ==================== */}
+          {/* ==================== TAB 2: REQUIREMENTS & SECTIONS ==================== */}
           {tab === 'reqs' && (
             <>
               <div className="grid-2">
                 <div className="card">
-                  <h3>Add Course to Degree Program (FR-07.2)</h3>
+                  <h3>Add Course to Degree Program</h3>
                   <form
                     className="form-row"
                     onSubmit={async e => {
@@ -254,7 +254,7 @@ export default function AdminPortal({ user, onLogout }) {
                       try {
                         await api.post('/api/requirements/program/CSE-BSC/courses', reqForm);
                         await refreshAll();
-                        notify(`Added ${reqForm.courseCode} (${reqForm.reqType}) to CSE-BSC`);
+                        notify(`Added ${reqForm.courseCode} (${reqForm.reqType}) to ${program?.name || 'CSE-BSC'}`);
                       } catch (err) {
                         notify(err.message, true);
                       }
@@ -286,7 +286,7 @@ export default function AdminPortal({ user, onLogout }) {
                 </div>
 
                 <div className="card">
-                  <h3>Publish Section &amp; Schedule (FR-08.1 – FR-08.2)</h3>
+                  <h3>Publish Section &amp; Schedule</h3>
                   <form
                     onSubmit={async e => {
                       e.preventDefault();
@@ -327,13 +327,13 @@ export default function AdminPortal({ user, onLogout }) {
 
               <div className="card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                  <h3 style={{ margin: 0 }}>Manage Section Seat Capacities — FR-08.3 ({selectedSem})</h3>
+                  <h3 style={{ margin: 0 }}>Manage Section Seat Capacities ({selectedSem})</h3>
                   <select value={selectedSem} onChange={e => setSelectedSem(e.target.value)} style={{ padding: '6px 10px', borderRadius: 6 }}>
                     {semesters.filter(s => s.term_order > 3).map(s => <option key={s.semester_id} value={s.semester_id}>{s.semester_id}</option>)}
                   </select>
                 </div>
                 <table className="data-table">
-                  <thead><tr><th>Section ID</th><th>Course</th><th>Schedule</th><th>Instructor</th><th>Enrolled</th><th>Capacity (Update FR-08.3)</th></tr></thead>
+                  <thead><tr><th>Section ID</th><th>Course</th><th>Schedule</th><th>Instructor</th><th>Enrolled</th><th>Seat Capacity</th></tr></thead>
                   <tbody>
                     {offerings.flatMap(c => c.sections.map(s => (
                       <tr key={s.section_id}>
@@ -370,12 +370,12 @@ export default function AdminPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 3: USERS & GRADE FIXES (FR-21 & FR-03) ==================== */}
+          {/* ==================== TAB 3: USERS & GRADE FIXES ==================== */}
           {tab === 'users' && (
             <>
               <div className="grid-2">
                 <div className="card">
-                  <h3>Create User Account (FR-21.4 — Default Password: Password123!)</h3>
+                  <h3>Create User Account</h3>
                   <form
                     onSubmit={async e => {
                       e.preventDefault();
@@ -383,7 +383,7 @@ export default function AdminPortal({ user, onLogout }) {
                         await api.post('/api/admin/users', userForm);
                         setUserForm({ name: '', email: '', role: 'STUDENT', track: 'Software Systems' });
                         await refreshAll();
-                        notify('Created user account in D1 Auth DB!');
+                        notify('Created new user account successfully!');
                       } catch (err) {
                         notify(err.message, true);
                       }
@@ -393,7 +393,7 @@ export default function AdminPortal({ user, onLogout }) {
                       <div className="field"><label>Full Name</label><input value={userForm.name} onChange={e => setUserForm({ ...userForm, name: e.target.value })} required /></div>
                       <div className="field"><label>Email</label><input type="email" value={userForm.email} onChange={e => setUserForm({ ...userForm, email: e.target.value })} required /></div>
                       <div className="field">
-                        <label>Role (FR-21.2)</label>
+                        <label>Role</label>
                         <select value={userForm.role} onChange={e => setUserForm({ ...userForm, role: e.target.value })}>
                           <option value="STUDENT">STUDENT</option>
                           <option value="ADVISOR">ADVISOR</option>
@@ -406,7 +406,7 @@ export default function AdminPortal({ user, onLogout }) {
                 </div>
 
                 <div className="card">
-                  <h3>Admin Student Record &amp; Grade Correction (FR-03.2 &amp; FR-03.3)</h3>
+                  <h3>Student Record &amp; Grade Correction</h3>
                   <form
                     className="form-row"
                     onSubmit={async e => {
@@ -443,7 +443,7 @@ export default function AdminPortal({ user, onLogout }) {
               </div>
 
               <div className="card">
-                <h3>All User Accounts — Assign Roles &amp; Deactivate (FR-21.2 &amp; FR-21.4)</h3>
+                <h3>All User Accounts — Assign Roles &amp; Deactivate</h3>
                 <table className="data-table">
                   <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
                   <tbody>
@@ -501,13 +501,13 @@ export default function AdminPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 4: ACADEMIC RULES (FR-22) ==================== */}
+          {/* ==================== TAB 4: ACADEMIC RULES ==================== */}
           {tab === 'rules' && (
             <>
               <div className="card">
-                <h3>Academic Planning Rules — SOLID IAcademicRule.conflictsWith() Validation (FR-22.1 – FR-22.3)</h3>
+                <h3>Academic Planning Rules</h3>
                 <p style={{ marginTop: 0, fontSize: 13, color: '#52627a' }}>
-                  Try setting <code>MIN_CREDITS</code> to <code>20</code> (above <code>MAX_CREDITS = 18</code>) to verify automatic conflict rejection!
+                  Configure credit-hour limits and academic probation caps. Rule updates are automatically checked against existing policies to prevent conflicts.
                 </p>
                 <table className="data-table">
                   <thead><tr><th>Code</th><th>Rule Name</th><th>Description</th><th>Value</th><th>Save</th></tr></thead>
@@ -541,7 +541,7 @@ export default function AdminPortal({ user, onLogout }) {
                                   description: r.description
                                 });
                                 await refreshAll();
-                                notify(`Saved ${r.code} = ${val} and recorded audit entry in D10 Admin DB!`);
+                                notify(`Saved ${r.code} = ${val} and logged administrative change!`);
                               } catch (err) {
                                 notify(err.message, true);
                               }
@@ -557,7 +557,7 @@ export default function AdminPortal({ user, onLogout }) {
               </div>
 
               <div className="card">
-                <h3>Administrator Audit Log (D10 Admin DB)</h3>
+                <h3>Administrator Audit Log</h3>
                 <table className="data-table">
                   <thead><tr><th>ID</th><th>Admin</th><th>Action</th><th>Target</th><th>Timestamp</th></tr></thead>
                   <tbody>
@@ -570,11 +570,11 @@ export default function AdminPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 5: SEMESTERS (FR-23) ==================== */}
+          {/* ==================== TAB 5: SEMESTERS ==================== */}
           {tab === 'semesters' && (
             <>
               <div className="card">
-                <h3>Configure Academic Semester &amp; Registration Window (FR-23.1 – FR-23.3)</h3>
+                <h3>Configure Academic Semester &amp; Registration Window</h3>
                 <form
                   onSubmit={async e => {
                     e.preventDefault();
@@ -621,11 +621,11 @@ export default function AdminPortal({ user, onLogout }) {
             </>
           )}
 
-          {/* ==================== TAB 6: REPORTS & EXPORT (FR-24) ==================== */}
+          {/* ==================== TAB 6: REPORTS & EXPORT ==================== */}
           {tab === 'reports' && (
             <>
               <div className="card no-print">
-                <h3>Generate Graduation &amp; Course-Demand Reports (FR-24.1 – FR-24.3)</h3>
+                <h3>Generate Graduation &amp; Course-Demand Reports</h3>
                 <div className="form-row">
                   <div className="field">
                     <label>Academic Track Filter</label>
@@ -651,7 +651,7 @@ export default function AdminPortal({ user, onLogout }) {
                           filter: rptFilter
                         });
                         setReport(r);
-                        notify(`Compiled report ${r.reportId} and saved to D11 Report DB!`);
+                        notify(`Compiled report ${r.reportId} successfully!`);
                       } catch (err) {
                         notify(err.message, true);
                       }
@@ -666,10 +666,10 @@ export default function AdminPortal({ user, onLogout }) {
                         href={`/api/reports/${report.reportId}/export.csv?token=${getToken()}`}
                         download
                       >
-                        Export Excel / CSV (FR-24.3)
+                        Export Excel / CSV
                       </a>
                       <button className="btn btn-outline" onClick={() => window.print()}>
-                        Export / Print PDF (FR-24.3)
+                        Export / Print PDF
                       </button>
                     </>
                   )}
@@ -685,7 +685,7 @@ export default function AdminPortal({ user, onLogout }) {
                     <div className="stat-card crimson"><div className="stat-label">Delayed Students</div><div className="stat-value">{report.delayedCount}</div></div>
                   </div>
 
-                  <h4>1. Graduation Cohort Summary (FR-24.1)</h4>
+                  <h4>Graduation Cohort Summary</h4>
                   <table className="data-table" style={{ marginBottom: 18 }}>
                     <thead><tr><th>Student</th><th>Track</th><th>Expected</th><th>Predicted</th><th>Status</th><th>Delay Reasons</th></tr></thead>
                     <tbody>
@@ -702,7 +702,7 @@ export default function AdminPortal({ user, onLogout }) {
                     </tbody>
                   </table>
 
-                  <h4>2. Course Demand &amp; Delay-Causing Bottlenecks (FR-24.2)</h4>
+                  <h4>Course Demand &amp; Delay-Causing Bottlenecks</h4>
                   <table className="data-table">
                     <thead><tr><th>Course Code</th><th>Name</th><th>Planned Study-Plan Demand</th><th>Failed Count (Delay Bottleneck)</th></tr></thead>
                     <tbody>
@@ -726,9 +726,9 @@ export default function AdminPortal({ user, onLogout }) {
             <div className="card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
                 <div>
-                  <h3 style={{ margin: 0 }}>Live SQLite Database Inspector (PM2 Stores D1 – D11)</h3>
+                  <h3 style={{ margin: 0 }}>Live Database Inspector</h3>
                   <div style={{ fontSize: 12, color: '#52627a' }}>
-                    SQLite File: <code>{dbSnap.dbPath}</code>
+                    SQLite Database File: <code>{dbSnap.dbPath}</code>
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 8 }}>

@@ -4,25 +4,25 @@ import { api, setToken } from '../api';
 const DEMO_ACCOUNTS = [
   {
     label: 'Amir Emil — Student (On Track)',
-    sub: 'IStudentPortal · 50% complete · Software Systems',
+    sub: 'Student Portal · 50% complete · Software Systems',
     email: 'amir.student@aiu.edu.eg',
     password: 'Password123!'
   },
   {
     label: 'Sara Khaled — Student (Delayed / At-Risk)',
-    sub: 'IStudentPortal · Failed CSE201 · Submitted Plan',
+    sub: 'Student Portal · Retake needed · Submitted Study Plan',
     email: 'sara.delayed@aiu.edu.eg',
     password: 'Password123!'
   },
   {
     label: 'Dr. Tarek Mansour — Academic Advisor',
-    sub: 'IAdvisorPortal · Assigned Students, Plan Review & Alerts',
+    sub: 'Advisor Portal · Assigned Students, Plan Review & Alerts',
     email: 'advisor@aiu.edu.eg',
     password: 'Password123!'
   },
   {
     label: 'Rokaya Elbanna — Administrator',
-    sub: 'IAdminPortal · Catalog, Rules, Semesters, Reports & Live DB',
+    sub: 'Admin Portal · Catalog, Rules, Semesters, Reports & Database',
     email: 'admin@aiu.edu.eg',
     password: 'Password123!'
   }
@@ -57,14 +57,14 @@ export default function LoginPage({ onLogin }) {
       <div className="login-card">
         <div className="login-left">
           <div>
-            <span className="brand-badge">AIU · CSE251</span>
+            <span className="brand-badge">ALAMEIN INTERNATIONAL UNIVERSITY</span>
             <h1 style={{ margin: '6px 0 6px', fontSize: 28 }}>DegreePath</h1>
             <p style={{ margin: '0 0 22px', color: '#cbd5e1', fontSize: 13.5 }}>
-              Academic Planning &amp; Graduation Prediction System — Built on our 12-Service SOLID Architecture (PM1 &amp; PM2).
+              Academic Planning &amp; Graduation Prediction System for Students, Academic Advisors, and University Administrators.
             </p>
 
             <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 8, color: '#93c5fd' }}>
-              1-Click Demo Role Logins (Password: Password123!)
+              Quick Demo Role Sign-In
             </div>
             {DEMO_ACCOUNTS.map(acc => (
               <button
@@ -84,7 +84,7 @@ export default function LoginPage({ onLogin }) {
           </div>
 
           <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid rgba(255,255,255,0.18)', fontSize: 12.5 }}>
-            Need the Clickable UI Prototype?{' '}
+            Explore the UI design?{' '}
             <a href="/prototype/index.html" target="_blank" rel="noreferrer" style={{ color: '#fde047', fontWeight: 700 }}>
               Open Interactive UI Prototype →
             </a>
@@ -94,7 +94,7 @@ export default function LoginPage({ onLogin }) {
         <div className="login-right">
           <h2 style={{ margin: '0 0 4px', color: '#0f2350' }}>Sign in to DegreePath</h2>
           <p style={{ margin: '0 0 20px', fontSize: 13, color: '#52627a' }}>
-            FR-01.1 Role-based authentication redirects automatically to Student, Advisor, or Administrator portal.
+            Enter your university credentials to access your Student, Advisor, or Administrator dashboard.
           </p>
 
           {error && <div className="toast toast-err">{error}</div>}
@@ -128,7 +128,7 @@ export default function LoginPage({ onLogin }) {
           </form>
 
           <div style={{ marginTop: 22, fontSize: 12, color: '#64748b', background: '#f8fafc', padding: 12, borderRadius: 8, border: '1px solid #e2e8f0' }}>
-            <strong>Security (NFR-05 &amp; UC-01):</strong> Passwords are stored exclusively as PBKDF2-SHA256 salted hashes in <code>D1 Auth DB</code>. Deactivated accounts are blocked and 5 consecutive failures trigger a 15-minute lock.
+            <strong>Account Security:</strong> Passwords are protected using salted cryptographic hashes. Deactivated accounts cannot sign in, and 5 consecutive failed attempts temporarily lock access for 15 minutes.
           </div>
         </div>
       </div>
