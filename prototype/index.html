@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DegreePath — Interactive Clickable UI Prototype (CSE251)</title>
+  <style>
+    :root {
+      --navy: #0f2350;
+      --crimson: #c8102e;
+      --blue: #1d5fa7;
+      --canvas: #1e1e24;
+      --frame-bg: #f3f6fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--canvas);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Figma-style Prototype Player Header */
+    .proto-bar {
+      background: #141418;
+      color: #f8fafc;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #2e2e38;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .proto-brand { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+    .proto-tag { background: var(--crimson); color: #fff; font-weight: 800; font-size: 10.5px; padding: 2px 7px; border-radius: 4px; }
+    .flow-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .flow-pill {
+      background: #272730;
+      color: #cbd5e1;
+      border: 1px solid #3a3a46;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .flow-pill.active { background: #3b82f6; color: #fff; border-color: #60a5fa; }
+    .proto-controls { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .ctrl-btn {
+      background: #272730; color: #fff; border: 1px solid #3f3f4e;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 12px;
+    }
+    .ctrl-btn:hover { background: #383846; }
+
+    /* Viewport Frame */
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 22px 16px 36px;
+    }
+    .device-frame {
+      width: 100%;
+      max-width: 1180px;
+      min-height: 670px;
+      background: var(--frame-bg);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+    }
+    .browser-chrome {
+      background: #e2e8f0;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      font-size: 12px;
+      color: #475569;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .url-bar {
+      margin-left: 10px;
+      background: #fff;
+      padding: 3px 12px;
+      border-radius: 5px;
+      flex: 1;
+      max-width: 520px;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* App Mockup Layout inside Frame */
+    .mock-shell { display: flex; flex: 1; min-height: 625px; }
+    .mock-side {
+      width: 245px;
+      background: linear-gradient(180deg, #0f2350 0%, #091533 100%);
+      color: #fff;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .mock-nav-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #dbeafe;
+      border: none;
+      padding: 9px 11px;
+      border-radius: 7px;
+      margin-bottom: 4px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .mock-nav-item:hover { background: rgba(255,255,255,0.1); }
+    .mock-nav-item.active { background: #fff; color: var(--navy); font-weight: 700; }
+
+    .mock-main { flex: 1; padding: 20px 24px; overflow-y: auto; }
+    .mock-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid #dbe3ef; padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .mock-hdr h2 { margin: 0; color: var(--navy); font-size: 19px; }
+    .mock-sub { font-size: 12.5px; color: #52627a; margin-top: 2px; }
+
+    .cards-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .m-card {
+      background: #fff; border: 1px solid #dbe3ef; border-radius: 10px;
+      padding: 15px 16px; margin-bottom: 14px;
+    }
+    .m-stat {
+      background: #fff; border: 1px solid #dbe3ef; border-left: 4px solid var(--blue);
+      border-radius: 9px; padding: 12px 14px;
+    }
+    .m-stat.red { border-left-color: var(--crimson); }
+    .m-stat.green { border-left-color: #16a34a; }
+    .m-stat .lbl { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 700; }
+    .m-stat .val { font-size: 22px; font-weight: 800; margin-top: 3px; }
+
+    .m-btn {
+      background: var(--blue); color: #fff; border: none; border-radius: 7px;
+      padding: 8px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .m-btn.red { background: var(--crimson); }
+    .m-btn.green { background: #15803d; }
+    .m-btn.ghost { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+
+    .m-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .m-table th { background: #0f172a; color: #fff; text-align: left; padding: 8px 10px; }
+    .m-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+
+    .badge { padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .b-ok { background: #dcfce7; color: #166534; }
+    .b-err { background: #fee2e2; color: #991b1b; }
+    .b-info { background: #dbeafe; color: #1e40af; }
+    .b-warn { background: #fef3c7; color: #92400e; }
+
+    /* Hotspot highlight mode (Figma blue glow!) */
+    .show-hotspots [data-goto] {
+      outline: 2px solid #3b82f6 !important;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.28) !important;
+      position: relative;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .flow-col {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px;
+    }
+    .flow-node {
+      display: block; width: 100%; text-align: left;
+      padding: 9px 11px; margin-bottom: 7px; border-radius: 7px;
+      border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer;
+      font-size: 12.5px; font-weight: 600; color: #0f2350;
+    }
+    .flow-node:hover { background: #eff6ff; border-color: #3b82f6; }
+  </style>
+</head>
+<body class="show-hotspots">
+  <header class="proto-bar">
+    <div class="proto-brand">
+      <span class="proto-tag">UI PROTOTYPE</span>
+      <strong>DegreePath Interactive Prototype</strong>
+      <span id="screen-counter" style="color:#94a3b8;font-size:12px;">Screen 1 / 20</span>
+    </div>
+
+    <div class="flow-pills">
+      <button class="flow-pill" onclick="go('flowmap')" id="pill-flow">🗺 All 20 Screens Map</button>
+      <button class="flow-pill" onclick="go('login')" id="pill-login">🔐 Login (FR-01)</button>
+      <button class="flow-pill" onclick="go('stu-progress')" id="pill-stu">🎓 Student Portal (9)</button>
+      <button class="flow-pill" onclick="go('adv-students')" id="pill-adv">🧭 Advisor Portal (4)</button>
+      <button class="flow-pill" onclick="go('adm-catalog')" id="pill-adm">⚙️ Admin Portal (6)</button>
+    </div>
+
+    <div class="proto-controls">
+      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#93c5fd;">
+        <input type="checkbox" checked onchange="document.body.classList.toggle('show-hotspots', this.checked)" />
+        Hotspots
+      </label>
+      <button class="ctrl-btn" onclick="step(-1)">◀ Prev</button>
+      <button class="ctrl-btn" onclick="step(1)">Next ▶</button>
+      <a href="/" class="ctrl-btn" style="text-decoration:none;background:#15803d;border-color:#16a34a;">Open Live App ↗</a>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="device-frame">
+      <div class="browser-chrome">
+        <span class="dot" style="background:#ef4444"></span>
+        <span class="dot" style="background:#f59e0b"></span>
+        <span class="dot" style="background:#22c55e"></span>
+        <div class="url-bar" id="mock-url">https://degreepath.aiu.edu.eg/login</div>
+        <span id="feedback-banner" style="margin-left:auto;color:#15803d;font-weight:700;"></span>
+      </div>
+      <div id="screen-container" style="flex:1;display:flex;flex-direction:column;"></div>
+    </div>
+  </div>
+
+  <script>
+    const STU_NAV = [
+      ['stu-progress',  '1. Progress Dashboard (FR-04)'],
+      ['stu-profile',   '2. My Profile & Track (FR-02)'],
+      ['stu-records',   '3. Academic Records (FR-03)'],
+      ['stu-offerings', '4. Requirements & Seats (FR-07/08)'],
+      ['stu-planner',   '5. Generate Study Plan (FR-09/10)'],
+      ['stu-alts',      '6. Alternative Plans (FR-12)'],
+      ['stu-saved',     '7. My Saved Plans (FR-11)'],
+      ['stu-grad',      '8. Graduation & Delays (FR-13/14)'],
+      ['stu-whatif',    '9. What-If & Compare (FR-15/16)'],
+      ['stu-inbox',     '10. Notifications Inbox (FR-20.4)']
+    ];
+    const ADV_NAV = [
+      ['adv-students', '1. Assigned Students (FR-17/19)'],
+      ['adv-review',   '2. Review Study Plans (FR-18)'],
+      ['adv-alerts',   '3. Academic Alerts (FR-20)'],
+      ['adv-account',  '4. Advisor Settings (FR-01.3)']
+    ];
+    const ADM_NAV = [
+      ['adm-catalog',   '1. Course Catalog (FR-05)'],
+      ['adm-prereq',    '2. Prerequisite Graph (FR-06)'],
+      ['adm-offerings', '3. Programs & Sections (FR-07/08)'],
+      ['adm-users',     '4. Users & Roles (FR-21)'],
+      ['adm-rules',     '5. Rules & Semesters (FR-22/23)'],
+      ['adm-reports',   '6. Academic Reports (FR-24)']
+    ];
+
+    const SCREENS = [
+      'flowmap', 'login',
+      ...STU_NAV.map(x => x[0]),
+      ...ADV_NAV.map(x => x[0]),
+      ...ADM_NAV.map(x => x[0])
+    ];
+    let current = 'flowmap';
+
+    function flash(msg) {
+      const el = document.getElementById('feedback-banner');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 3200);
+    }
+
+    function shell(portalBadge, roleUser, navItems, activeId, title, subtitle, bodyHtml) {
+      return `
+        <div class="mock-shell">
+          <aside class="mock-side">
+            <div>
+              <span class="proto-tag">${portalBadge}</span>
+              <div style="font-size:18px;font-weight:800;margin:6px 0 2px;">DegreePath</div>
+              <div style="font-size:11px;color:#93c5fd;margin-bottom:14px;">AIU · CSE251 Prototype</div>
+              ${navItems.map(([id, lbl]) => `
+                <button class="mock-nav-item ${id === activeId ? 'active' : ''}" data-goto="${id}" onclick="go('${id}')">${lbl}</button>
+              `).join('')}
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.15);padding-top:10px;font-size:12px;">
+              <div style="font-weight:700;">${roleUser}</div>
+              <button class="m-btn ghost" style="width:100%;justify-content:center;margin-top:8px;" data-goto="login" onclick="go('login')">Log Out (FR-01.2)</button>
+            </div>
+          </aside>
+          <main class="mock-main">
+            <div class="mock-hdr">
+              <div><h2>${title}</h2><div class="mock-sub">${subtitle}</div></div>
+              <button class="m-btn ghost" data-goto="flowmap" onclick="go('flowmap')">View All Screens Map</button>
+            </div>
+            ${bodyHtml}
+          </main>
+        </div>
+      `;
+    }
+
+    function renderScreen(id) {
+      if (id === 'flowmap') {
+        return `
+          <div style="padding:24px 28px;">
+            <h2 style="margin:0 0 6px;color:#0f2350;">DegreePath — Complete Clickable UI Architecture (20 Linked Screens)</h2>
+            <p style="margin:0 0 18px;font-size:13.5px;color:#52627a;">Click any screen card below (or follow the highlighted blue hotspots inside each screen) to click through all 24 Use Cases across Student, Academic Advisor, and Administrator roles.</p>
+            <div class="flow-grid">
+              <div class="flow-col">
+                <h3 style="margin:0 0 10px;color:#0f2350;font-size:14.5px;">🔐 Entry &amp; Student Portal (IStudentPortal)</h3>
+                <button class="flow-node" data-goto="login" onclick="go('login')">01. Unified Role Login (FR-01)</button>
+                ${STU_NAV.map(([sid, lbl]) => `<button class="flow-node" data-goto="${sid}" onclick="go('${sid}')">${lbl}</button>`).join('')}
+              </div>
+              <div class="flow-col">
+                <h3 style="margin:0 0 10px;color:#0f2350;font-size:14.5px;">🧭 Academic Advisor Portal (IAdvisorPortal)</h3>
+                ${ADV_NAV.map(([sid, lbl]) => `<button class="flow-node" data-goto="${sid}" onclick="go('${sid}')">${lbl}</button>`).join('')}
+                <div style="margin-top:14px;padding:10px;background:#eff6ff;border-radius:8px;font-size:12px;color:#1e3a8a;">
+                  <strong>Cross-Role Flow:</strong> Student submits plan on Screen 7 → Advisor approves/rejects on Advisor Screen 2 → Notification lands in Student Screen 10!
+                </div>
+              </div>
+              <div class="flow-col">
+                <h3 style="margin:0 0 10px;color:#0f2350;font-size:14.5px;">⚙️ Administrator Portal (IAdminPortal)</h3>
+                ${ADM_NAV.map(([sid, lbl]) => `<button class="flow-node" data-goto="${sid}" onclick="go('${sid}')">${lbl}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (id === 'login') {
+        return `
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f2350,#1d4b8f);padding:30px;">
+            <div style="background:#fff;max-width:780px;width:100%;border-radius:14px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+              <div>
+                <span class="proto-tag">FR-01 · SS-01 AUTH</span>
+                <h2 style="color:#0f2350;margin:8px 0;">DegreePath Portal Login</h2>
+                <p style="font-size:13px;color:#52627a;">Enter university email &amp; password. Role redirection opens Student, Advisor, or Admin dashboard automatically.</p>
+                <div style="margin-bottom:10px;"><label style="font-size:12px;font-weight:600;">Email</label><input value="amir.student@aiu.edu.eg" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/></div>
+                <div style="margin-bottom:14px;"><label style="font-size:12px;font-weight:600;">Password</label><input type="password" value="Password123!" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;margin-top:4px;"/></div>
+                <button class="m-btn" style="width:100%;justify-content:center;" data-goto="stu-progress" onclick="go('stu-progress')">Sign In as Student →</button>
+              </div>
+              <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;">
+                <div style="font-size:12px;font-weight:700;margin-bottom:10px;color:#0f2350;">CLICK ANY ROLE TO PREVIEW ITS PORTAL:</div>
+                <button class="flow-node" data-goto="stu-progress" onclick="go('stu-progress')">🎓 Student Portal — Amir Emil (24100316)</button>
+                <button class="flow-node" data-goto="adv-students" onclick="go('adv-students')">🧭 Academic Advisor — Dr. Tarek Mansour</button>
+                <button class="flow-node" data-goto="adm-catalog" onclick="go('adm-catalog')">⚙️ Administrator — Rokaya Elbanna</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ==================== STUDENT SCREENS ====================
+      if (id === 'stu-progress') {
+        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Academic Progress Overview (FR-04)', 'SS-02 Student Service · ProgressManager', `
+          <div class="cards-row">
+            <div class="m-stat green"><div class="lbl">Completion (FR-04.4)</div><div class="val">50.0%</div></div>
+            <div class="m-stat"><div class="lbl">Earned Credits (FR-04.3)</div><div class="val">21 / 42</div></div>
+            <div class="m-stat"><div class="lbl">Cumulative GPA</div><div class="val">3.74</div></div>
+            <div class="m-stat green"><div class="lbl">Predicted Graduation</div><div class="val">Spring 2028</div></div>
+          </div>
+          <div class="m-card">
+            <strong>Quick Actions:</strong>
+            <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+              <button class="m-btn" data-goto="stu-planner" onclick="go('stu-planner')">Generate New Study Plan (FR-09) →</button>
+              <button class="m-btn ghost" data-goto="stu-grad" onclick="go('stu-grad')">View Graduation Simulation (FR-13) →</button>
+              <button class="m-btn ghost" data-goto="stu-whatif" onclick="go('stu-whatif')">Run What-If Scenario (FR-15) →</button>
+            </div>
+          </div>
+          <div class="m-card">
+            <strong>Remaining Missing Requirements (FR-04.2 — 7 courses / 21 credits):</strong>
+            <table class="m-table" style="margin-top:8px;">
+              <thead><tr><th>Code</th><th>Course Name</th><th>Category</th><th>Credits</th></tr></thead>
+              <tbody>
+                <tr><td><strong>CSE261</strong></td><td>Operating Systems</td><td><span class="badge b-info">REQUIRED</span></td><td>3</td></tr>
+                <tr><td><strong>CSE301</strong></td><td>Design &amp; Analysis of Algorithms</td><td><span class="badge b-info">REQUIRED</span></td><td>3</td></tr>
+                <tr><td><strong>CSE341</strong></td><td>Web &amp; Distributed Systems</td><td><span class="badge b-warn">TRACK ELECTIVE</span></td><td>3</td></tr>
+                <tr><td><strong>CSE401 / 402</strong></td><td>Senior Graduation Project I &amp; II</td><td><span class="badge b-info">REQUIRED</span></td><td>6</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `);
+      }
+
+      if (id === 'stu-profile') {
+        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Student Profile & Degree Track (FR-02)', 'SS-02 Student Service · ProfileManager', `
+          <div class="m-card">
+            <div class="cards-row">
+              <div class="m-stat"><div class="lbl">Student Name</div><div class="val" style="font-size:17px;">Amir Emil</div></div>
+              <div class="m-stat"><div class="lbl">University ID</div><div class="val" style="font-size:17px;">24100316</div></div>
+              <div class="m-stat"><div class="lbl">Degree Program</div><div class="val" style="font-size:16px;">B.Sc. CSE (CSE-BSC)</div></div>
+            </div>
+            <p style="font-size:13px;"><strong>Editable Profile Fields (FR-02.2 &amp; FR-02.3):</strong> Phone: <code>+20 100 555 2410</code> · Track: <code>Software Systems</code></p>
+            <button class="m-btn" onclick="flash('✓ Profile saved in D2 Student DB!')">Save Profile Updates</button>
+            <button class="m-btn ghost" data-goto="stu-offerings" onclick="go('stu-offerings')">View Track Requirements →</button>
+          </div>
+        `);
+      }
+
+      if (id === 'stu-records') {
+        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Academic Course Records (FR-03)', 'SS-02 Student Service · RecordManager + SOLID IRecordRule', `
+          <div class="m-card">
+            <strong>Add Completed Course (FR-03.2) &amp; Enter Grade (FR-03.3):</strong>
+            <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+              <input value="CSE261 — Operating Systems" style="padding:7px;border:1px solid #cbd5e1;border-radius:6px;flex:1;" readonly />
+              <input value="Fall-2026" style="padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:120px;" readonly />
+              <input value="A" style="padding:7px;border:1px solid #cbd5e1;border-radius:6px;width:70px;" readonly />
+              <button class="m-btn" onclick="flash('✓ Validated via IRecordRule & ICatalog and saved to D2 Student DB!')">Add Record</button>
+            </div>
+          </div>
+          <div class="m-card">
+            <table class="m-table">
+              <thead><tr><th>Code</th><th>Course Name</th><th>Semester</th><th>Credits</th><th>Grade</th></tr></thead>
+              <tbody>
+                <tr><td><strong>CSE101</strong></td><td>Structured Programming</td><td>Fall-2025</td><td>3</td><td><span class="badge b-ok">A</span></td></tr>
+                <tr><td><strong>CSE102</strong></td><td>Object-Oriented Programming</td><td>Spring-2026</td><td>3</td><td><span class="badge b-ok">A</span></td></tr>
+                <tr><td><strong>CSE201</strong></td><td>Data Structures</td><td>Fall-2026</td><td>3</td><td><span class="badge b-ok">A-</span></td></tr>
+                <tr><td><strong>CSE251</strong></td><td>Software Engineering</td><td>Fall-2026</td><td>3</td><td><span class="badge b-ok">A</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `);
+      }
+
+      if (id === 'stu-offerings') {
+        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Degree Requirements & Semester Offerings (FR-07.4 / FR-08.4)', 'SS-04 Requirements Service', `
+          <div class="m-card">
+            <strong>Spring 2027 Offered Sections &amp; Available Seats (FR-08.4):</strong>
+            <table class="m-table" style="margin-top:10px;">
+              <thead><tr><th>Code</th><th>Course Name</th><th>Prerequisites</th><th>Schedule</th><th>Available Seats</th></tr></thead>
+              <tbody>
+                <tr><td><strong>CSE261</strong></td><td>Operating Systems</td><td>CSE201</td><td>Sec 01 · Sun/Tue 11:00</td><td><span class="badge b-ok">21 / 40 free</span></td></tr>
+                <tr><td><strong>CSE301</strong></td><td>Algorithms</td><td>CSE201</td><td>Sec 01 · Mon/Wed 10:00</td><td><span class="badge b-ok">20 / 40 free</span></td></tr>
+                <tr><td><strong>CSE341</strong></td><td>Web &amp; Distributed Systems</td><td>CSE211, CSE251</td><td>Sec 01 · Mon/Wed 13:00</td><td><span class="badge b-ok">17 / 40 free</span></td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:12px;">
+              <button class="m-btn" data-goto="stu-planner" onclick="go('stu-planner')">Plan These Courses in Study Planner →</button>
+            </div>
+          </div>
+        `);
+      }
+
+      if (id === 'stu-planner') {
+        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Generate Study Plan (FR-09 & FR-10)', 'SS-05 Plan Generation Service · ScheduleManager + ISchedulingConstraint', `
+          <div class="m-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div><strong>Target Load:</strong> 12 Credits / Semester · <strong>Credit Limits (FR-10.2):</strong> Min 9, Max 18 hrs</div>
+              <div style="display:flex;gap:8px;">
+                <button class="m-btn green" data-goto="stu-saved" onclick="flash('✓ Saved plan to D5 Plan DB!'); go('stu-saved')">Save Generated Plan (FR-11.4) →</button>
+                <button class="m-btn ghost" data-goto="stu-alts" onclick="go('stu-alts')">View Alternatives (FR-12) →</button>
+              </div>
+            </div>
+            <div class="cards-row" style="margin-top:14px;">
+              <div class="m-stat"><div class="lbl">Spring 2027 (12 hrs)</div><div style="font-size:12.5px;margin-top:6px;">• CSE261 Operating Systems<br/>• CSE301 Algorithms<br/>• CSE305 Artificial Intelligence<br/>• CSE341 Web Systems</div></div>
+              <div class="m-stat"><div class="lbl">Fall 2027 (6 hrs)</div><div style="font-size:12.5px;margin-top:6px;">• CSE321 Computer Networks<br/>• CSE401 Senior Project I</div></div>
+              <div class="m-stat green"><div class="lbl">Spring 2028 (3 hrs)</div><div style="font-size:12.5px;margin-top:6px;">• CSE402 Senior Project II<br/><strong>✓ 100% Graduation</strong></div></div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (id === 'stu-alts') {
+        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'Alternative Study Plan Variants (FR-12)', 'SS-05 VariantManager & SS-06 PlanValidationManager', `
+          <div class="m-card">
+            <strong>Variant A — Accelerated 18-Credit Load:</strong> Finishes in 3 semesters (Spring 2028) with lighter final year.
+            <button class="m-btn green" style="float:right;" data-goto="stu-saved" onclick="flash('✓ Saved Variant A!'); go('stu-saved')">Choose &amp; Save (FR-12.4)</button>
+          </div>
+          <div class="m-card">
+            <strong>Variant B — Balanced 9-Credit Load:</strong> Spreads remaining 21 credits evenly across 3 semesters (9 + 9 + 3).
+            <button class="m-btn ghost" style="float:right;" data-goto="stu-saved" onclick="flash('✓ Saved Variant B!'); go('stu-saved')">Choose &amp; Save (FR-12.4)</button>
+          </div>
+        `);
+      }
+
+      if (id === 'stu-saved') {
+        return shell('IStudentPortal', 'Amir Emil · 24100316', STU_NAV, id, 'My Saved Study Plans (FR-11.1 – FR-11.6)', 'SS-06 Plan Validation Service · D5 Plan DB', `
+          <div class="m-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>PLN-1001 · Amir — Standard Graduation Plan</strong> <span class="badge b-warn">DRAFT</span>
+                <div style="font-size:12px;color:#64748b;">21 Credits · 3 Semesters · Validated against Prerequisites &amp; Credit Limits</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="m-btn" data-goto="adv-review" onclick="flash('✓ Plan submitted! Status = SUBMITTED (locked until Advisor decides).'); go('adv-review')">Submit to Advisor (FR-11.6) → Preview Advisor View</button>
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (id === 'stu-grad') {
+        return shell('IStudentPortal', 'Sara Khaled · 24100999 (At-Risk Demo)', STU_NAV, id, 'Graduation Prediction & Delay Analysis (FR-13 & FR-14)', 'SS-07 Graduation Service · PredictionManager + SOLID IDelayRule', `
+          <div class="cards-row">
+            <div class="m-stat"><div class="lbl">Expected Graduation</div><div class="val">Spring 2028</div></div>
+            <div class="m-stat red"><div class="lbl">Predicted Date (FR-13.3)</div><div class="val">Fall 2028</div></div>
+            <div class="m-stat red"><div class="lbl">Delay Status (FR-14.1)</div><div class="val">+1 Semester</div></div>
+          </div>
+          <div class="m-card" style="background:#fff5f5;border-color:#fca5a5;">
+            <strong style="color:#991b1b;">SOLID IDelayRule Diagnostics (FR-14.2):</strong>
+            <ul style="margin:8px 0 0;font-size:13px;color:#991b1b;">
+              <li><strong>[FAILED_COURSES]</strong> Failed course [CSE201] must be retaken before graduation.</li>
+              <li><strong>[BLOCKED_PREREQUISITE_CHAIN]</strong> Unpassed CSE201 blocks CSE261, CSE301, and CSE305.</li>
+            </ul>
+            <div style="margin-top:12px;">
+              <button class="m-btn" data-goto="stu-whatif" onclick="go('stu-whatif')">Test Recovery in What-If Scenarios →</button>
+            </div>
+          </div>
+        `);
+      }
+
+      if (id === 'stu-whatif') {
+        return shell('IStudentPortal', 'Sara Khaled · 24100999', STU_NAV, id, 'What-If Scenarios & Side-by-Side Comparison (FR-15 & FR-16)', 'SS-08 Scenario Service · Real academic record remains untouched', `
+          <div class="m-card">
+            <strong>Scenario Simulation (FR-15.4):</strong> Retake <code>CSE201</code> + Increase load to <code>15 credits/semester</code>
+            <div style="margin-top:10px;padding:10px;background:#dcfce7;color:#166534;border-radius:7px;font-weight:600;font-size:13px;">
+              Result: Graduates 1 semester EARLIER (Fall 2028 → Spring 2028 — back On Track!)
+            </div>
+          </div>
+          <div class="m-card">
+            <strong>Side-by-Side Comparison — Priority: Graduate Earlier (FR-16.1 &amp; FR-16.2)</strong>
+            <div class="cards-row" style="margin-top:10px;">
+              <div class="m-stat"><div class="lbl">Current Baseline</div><div class="val" style="font-size:17px;">Fall 2028 (4 sems)</div></div>
+              <div class="m-stat green"><div class="lbl">★ BEST MATCH: Fast Recovery</div><div class="val" style="font-size:17px;">Spring 2028 (3 sems)</div></div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (id === 'stu-inbox') {
+        return shell('IStudentPortal', 'Sara Khaled · 24100999', STU_NAV, id, 'Student Notifications Inbox (FR-20.4)', 'SS-10 Notification Service · InboxManager', `
+          <div class="m-card" style="background:#eff6ff;border-color:#93c5fd;">
+            <span class="badge b-info">UNREAD</span> <strong>[DegreePath Alert] Academic Delay Risk Detected</strong>
+            <p style="font-size:13px;margin:6px 0;">Your advisor Dr. Tarek Mansour issued an alert: Failed CSE201 blocks CSE301 and Senior Project chain by +1 semester.</p>
+            <button class="m-btn" onclick="flash('✓ Marked notification as Read!')">Mark as Read</button>
+          </div>
+          <div class="m-card">
+            <span class="badge b-ok">DELIVERED</span> <strong>[DegreePath] Your Study Plan Was Approved</strong>
+            <p style="font-size:13px;margin:6px 0;">Advisor study-plan review update: Your Recovery Study Plan has been APPROVED.</p>
+          </div>
+        `);
+      }
+
+      // ==================== ADVISOR SCREENS ====================
+      if (id === 'adv-students') {
+        return shell('IAdvisorPortal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Assigned Students & Progress Monitoring (FR-17 & FR-19)', 'SS-09 Advising Service · Blocks non-advisor roles (FR-17.3)', `
+          <div class="m-card" style="border-left:5px solid #16a34a;">
+            <strong>Amir Emil (24100316)</strong> · Software Systems · 21/42 Credits (50%) · <span class="badge b-ok">ON TRACK (Spring 2028)</span>
+          </div>
+          <div class="m-card" style="border-left:5px solid #c8102e;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <strong>Sara Khaled (24100999)</strong> · AI &amp; Data Science · 12/42 Credits (28.6%) · <span class="badge b-err">AT-RISK: Delayed (+1 sem)</span>
+                <div style="font-size:12.5px;color:#991b1b;margin-top:4px;">Flagged Reason: Failed CSE201 blocks CSE261, CSE301, CSE305</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="m-btn" data-goto="adv-review" onclick="go('adv-review')">Review Submitted Plan →</button>
+                <button class="m-btn red" data-goto="adv-alerts" onclick="go('adv-alerts')">Issue Academic Alert →</button>
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (id === 'adv-review') {
+        return shell('IAdvisorPortal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Review Submitted Study Plans (FR-18.1 – FR-18.3)', 'Read-Only Semester View · Dispatches Email & Inbox Notice within 1 min', `
+          <div class="m-card">
+            <strong>PLN-1002 · Sara Khaled — Recovery Study Plan</strong> <span class="badge b-info">SUBMITTED (READ-ONLY)</span>
+            <div class="cards-row" style="margin-top:10px;">
+              <div class="m-stat"><div class="lbl">Spring 2027 (9 hrs)</div><div style="font-size:12px;margin-top:4px;">CSE201 (Retake), CSE211, CSE251</div></div>
+              <div class="m-stat"><div class="lbl">Fall 2027 (9 hrs)</div><div style="font-size:12px;margin-top:4px;">CSE261, CSE301, CSE305</div></div>
+              <div class="m-stat"><div class="lbl">Spring/Fall 2028 (12 hrs)</div><div style="font-size:12px;margin-top:4px;">CSE321, CSE361, CSE401, CSE402</div></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button class="m-btn green" data-goto="stu-inbox" onclick="flash('✓ Approved! Email sent via Notification System.'); go('stu-inbox')">✓ Approve Plan &amp; Notify Student →</button>
+              <button class="m-btn red" onclick="flash('✓ Plan Rejected with reason and returned to student!')">✕ Reject with Reason</button>
+              <button class="m-btn ghost" onclick="flash('✓ Guidance feedback saved to D8 Advising DB!')">Add Feedback (FR-18.3)</button>
+            </div>
+          </div>
+        `);
+      }
+
+      if (id === 'adv-alerts') {
+        return shell('IAdvisorPortal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Manage Academic Alerts (FR-20.1 – FR-20.3)', 'SS-10 Notification Service · AlertManager + DispatchManager', `
+          <div class="m-card">
+            <strong>Create Academic Alert (FR-20.1):</strong> Student: <code>Sara Khaled</code> · Category: <code>DELAY_RISK</code>
+            <div style="margin-top:10px;">
+              <button class="m-btn red" data-goto="stu-inbox" onclick="flash('✓ Alert created & emailed within 1 minute!'); go('stu-inbox')">Create &amp; Email Student → View Student Inbox</button>
+              <button class="m-btn ghost" onclick="flash('✓ Retried failed email deliveries via INotificationGateway!')">Retry Failed Emails (FR-20.2)</button>
+            </div>
+          </div>
+          <div class="m-card">
+            <strong>Issued Alerts (FR-20.3):</strong> ALT-501 · Sara Khaled · DELAY_RISK · Status: <span class="badge b-ok">RESOLVED</span>
+          </div>
+        `);
+      }
+
+      if (id === 'adv-account') {
+        return shell('IAdvisorPortal', 'Dr. Tarek Mansour · Advisor', ADV_NAV, id, 'Advisor Account Security (FR-01.3)', 'SS-01 Authentication Service', `
+          <div class="m-card">
+            <strong>Change Password:</strong> Salted PBKDF2-SHA256 hash stored in D1 Auth DB.
+            <div style="margin-top:10px;"><button class="m-btn" onclick="flash('✓ Password updated!')">Update Password</button></div>
+          </div>
+        `);
+      }
+
+      // ==================== ADMIN SCREENS ====================
+      if (id === 'adm-catalog') {
+        return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Manage Course Catalog (FR-05)', 'SS-03 Catalog Service · CourseManager', `
+          <div class="m-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Add / Edit / Remove Catalog Courses (FR-05.1 – FR-05.3)</strong>
+              <button class="m-btn" data-goto="adm-prereq" onclick="go('adm-prereq')">Open Prerequisite Graph Editor (FR-06) →</button>
+            </div>
+            <table class="m-table" style="margin-top:10px;">
+              <thead><tr><th>Code</th><th>Name</th><th>Credits</th><th>Usage Protection (FR-05.3)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>CSE201</strong></td><td>Data Structures</td><td>3</td><td><span class="badge b-info">Protected (Required in CSE-BSC)</span></td></tr>
+                <tr><td><strong>CSE251</strong></td><td>Software Engineering</td><td>3</td><td><span class="badge b-info">Protected (Active Registrations)</span></td></tr>
+                <tr><td><strong>CSE375</strong></td><td>Cloud Security &amp; DevSecOps</td><td>3</td><td><button class="m-btn red" onclick="flash('✓ Unused course CSE375 removed cleanly!')">Remove Unused</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `);
+      }
+
+      if (id === 'adm-prereq') {
+        return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Manage Course Prerequisites (FR-06.1 – FR-06.3)', 'SS-03 PrerequisiteManager · SOLID SelfReferenceRule & AcyclicGraphRule', `
+          <div class="m-card">
+            <strong>Assign / Validate Prerequisite Chain:</strong> Course <code>CSE102</code> → Candidate Prerequisite: <code>CSE301</code>
+            <div style="margin-top:10px;display:flex;gap:8px;">
+              <button class="m-btn red" onclick="flash('✕ Rejected: Circular chain CSE102 -> CSE301 -> CSE201 -> CSE102')">Test Circular Chain Rejection (FR-06.3)</button>
+              <button class="m-btn green" onclick="flash('✓ Saved valid prerequisites in one atomic transaction!')">Save Valid Chain (CSE102 → CSE101)</button>
+            </div>
+          </div>
+        `);
+      }
+
+      if (id === 'adm-offerings') {
+        return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Degree Programs & Semester Sections (FR-07 & FR-08)', 'SS-04 Requirements Service', `
+          <div class="m-card">
+            <strong>B.Sc. Computer Science &amp; Engineering (CSE-BSC · 42 Credit Hours)</strong>
+            <p style="font-size:13px;">Publish offerings (FR-08.1), manage section schedules (FR-08.2), and enforce enrolled-student floor when updating seat capacity (FR-08.3).</p>
+            <button class="m-btn" onclick="flash('✓ Published Spring-2027 Section 02 (40 seats)!')">Publish Section</button>
+          </div>
+        `);
+      }
+
+      if (id === 'adm-users') {
+        return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Manage User Accounts, Roles & Grade Fixes (FR-21 & FR-03)', 'SS-11 AccountAdminManager + SS-01 Auth', `
+          <div class="m-card">
+            <table class="m-table">
+              <thead><tr><th>User</th><th>Email</th><th>Role (FR-21.2)</th><th>Account State (FR-21.4)</th></tr></thead>
+              <tbody>
+                <tr><td>Amir Emil</td><td>amir.student@aiu.edu.eg</td><td>STUDENT</td><td><span class="badge b-ok">ACTIVE</span></td></tr>
+                <tr><td>Dr. Tarek Mansour</td><td>advisor@aiu.edu.eg</td><td>ADVISOR</td><td><span class="badge b-ok">ACTIVE</span></td></tr>
+                <tr><td>Rokaya Elbanna</td><td>admin@aiu.edu.eg</td><td>ADMINISTRATOR</td><td><span class="badge b-ok">ACTIVE</span></td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:12px;">
+              <button class="m-btn" onclick="flash('✓ Created user account & recorded audit log!')">+ Create User Account</button>
+            </div>
+          </div>
+        `);
+      }
+
+      if (id === 'adm-rules') {
+        return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Academic Rules & Semesters (FR-22 & FR-23)', 'SS-11 RuleManager (SOLID IAcademicRule) + SemesterManager', `
+          <div class="m-card">
+            <strong>Academic Rules (FR-22.1 – FR-22.3):</strong>
+            <ul style="font-size:13px;">
+              <li><code>MIN_CREDITS</code> = <strong>9 hrs</strong> (MinCreditRule)</li>
+              <li><code>MAX_CREDITS</code> = <strong>18 hrs</strong> (MaxCreditRule)</li>
+              <li><code>PROBATION_GPA_CAP</code> = <strong>GPA &lt; 2.0 → max 12 hrs</strong> (GpaLoadRule)</li>
+            </ul>
+            <button class="m-btn red" onclick="flash('✕ Conflict with MAX_CREDITS (18): minimum credits (21) cannot exceed maximum!')">Test Rule Conflict Detection (FR-22.3)</button>
+            <button class="m-btn ghost" data-goto="adm-reports" onclick="go('adm-reports')">Proceed to Reports (FR-24) →</button>
+          </div>
+        `);
+      }
+
+      return shell('IAdminPortal', 'Rokaya Elbanna · Administrator', ADM_NAV, id, 'Generate Academic Reports & Export (FR-24)', 'SS-12 Reporting Service · Export Excel/CSV & PDF', `
+        <div class="cards-row">
+          <div class="m-stat"><div class="lbl">Cohort Students</div><div class="val">2</div></div>
+          <div class="m-stat green"><div class="lbl">On Track</div><div class="val">1 (50%)</div></div>
+          <div class="m-stat red"><div class="lbl">Delayed</div><div class="val">1 (50%)</div></div>
+        </div>
+        <div class="m-card">
+          <strong>Bottleneck Course Demand (FR-24.2):</strong> <code>CSE201 Data Structures</code> (1 failed student causing +1 semester delay; high Spring-2027 seat demand).
+          <div style="margin-top:12px;display:flex;gap:10px;">
+            <button class="m-btn green" onclick="flash('✓ Exported DegreePath_Report.csv (Excel)!')">Export Excel / CSV (FR-24.3)</button>
+            <button class="m-btn" onclick="flash('✓ Exported DegreePath_Report.pdf!')">Export PDF (FR-24.3)</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function go(id) {
+      current = id;
+      const idx = SCREENS.indexOf(id);
+      document.getElementById('screen-counter').textContent = `Screen ${idx + 1} / ${SCREENS.length}`;
+      document.getElementById('mock-url').textContent = `https://degreepath.aiu.edu.eg/${id.replace('-', '/')}`;
+      document.getElementById('screen-container').innerHTML = renderScreen(id);
+
+      document.querySelectorAll('.flow-pill').forEach(b => b.classList.remove('active'));
+      if (id === 'flowmap') document.getElementById('pill-flow').classList.add('active');
+      else if (id === 'login') document.getElementById('pill-login').classList.add('active');
+      else if (id.startsWith('stu-')) document.getElementById('pill-stu').classList.add('active');
+      else if (id.startsWith('adv-')) document.getElementById('pill-adv').classList.add('active');
+      else document.getElementById('pill-adm').classList.add('active');
+    }
+
+    function step(delta) {
+      const idx = SCREENS.indexOf(current);
+      const next = (idx + delta + SCREENS.length) % SCREENS.length;
+      go(SCREENS[next]);
+    }
+
+    go('flowmap');
+  </script>
+</body>
+</html>
