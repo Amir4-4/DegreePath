@@ -282,7 +282,7 @@ function seedIfEmpty(db) {
   insertUser.run('USR-STU-01', 'amir.student@aiu.edu.eg', 'Amir Emil', pw.salt, pw.hash, 'STUDENT', now);
   insertUser.run('USR-STU-02', 'sara.delayed@aiu.edu.eg', 'Sara Khaled', pw.salt, pw.hash, 'STUDENT', now);
   insertUser.run('USR-ADV-01', 'advisor@aiu.edu.eg', 'Dr. Tarek Mansour', pw.salt, pw.hash, 'ADVISOR', now);
-  insertUser.run('USR-ADM-01', 'admin@aiu.edu.eg', 'Rokaya Elbanna (Admin)', pw.salt, pw.hash, 'ADMINISTRATOR', now);
+  insertUser.run('USR-ADM-01', 'admin@aiu.edu.eg', 'Rokaya Elbanna', pw.salt, pw.hash, 'ADMINISTRATOR', now);
 
   // 2. Seed D10 Semesters & Academic Rules
   const insertSem = db.prepare(`

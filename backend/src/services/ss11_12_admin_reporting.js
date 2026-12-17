@@ -159,6 +159,9 @@ class AccountAdminManager {
   }
   assignRole(adminId, userId, role) {
     this._ensureAdmin(adminId);
+    if (adminId === userId && role !== 'ADMINISTRATOR') {
+      throw new Error('Administrator cannot remove the ADMINISTRATOR role from their own active account');
+    }
     const ok = this.auth.updateRole(userId, role);
     this.adminDB.saveAudit(adminId, `ASSIGN_ROLE (${role})`, userId);
     return ok;

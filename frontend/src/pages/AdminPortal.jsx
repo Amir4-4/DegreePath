@@ -37,6 +37,7 @@ export default function AdminPortal({ user, onLogout }) {
 
   const [userForm, setUserForm] = useState({ name: '', email: '', role: 'STUDENT', track: 'Software Systems' });
   const [gradeFix, setGradeFix] = useState({ studentId: 'STU-02', courseCode: 'CSE201', semester: 'Fall-2026', grade: 'B+' });
+  const [pwForm, setPwForm] = useState({ oldPassword: '', newPassword: '' });
 
   const [semForm, setSemForm] = useState({ semesterId: 'Fall-2029', name: 'Fall 2029', startDate: '2029-09-22', endDate: '2030-01-16', regOpens: '2029-09-01', regCloses: '2029-09-20' });
   const [rptFilter, setRptFilter] = useState({ track: 'ALL', semesterId: 'ALL' });
@@ -455,6 +456,8 @@ export default function AdminPortal({ user, onLogout }) {
                         <td>
                           <select
                             value={u.role}
+                            disabled={u.id === user.id}
+                            title={u.id === user.id ? 'Active Administrator cannot demote their own session account' : 'Assign user role'}
                             onChange={async e => {
                               try {
                                 await api.put(`/api/admin/users/${u.id}/role`, { role: e.target.value });
@@ -497,6 +500,44 @@ export default function AdminPortal({ user, onLogout }) {
                     ))}
                   </tbody>
                 </table>
+              </div>
+
+              <div className="card">
+                <h3>Change Administrator Password</h3>
+                <form
+                  className="form-row"
+                  onSubmit={async e => {
+                    e.preventDefault();
+                    try {
+                      await api.put('/api/auth/password', pwForm);
+                      setPwForm({ oldPassword: '', newPassword: '' });
+                      notify('Administrator password updated successfully!');
+                    } catch (err) {
+                      notify(err.message, true);
+                    }
+                  }}
+                >
+                  <div className="field">
+                    <label>Current Password</label>
+                    <input
+                      type="password"
+                      value={pwForm.oldPassword}
+                      onChange={e => setPwForm({ ...pwForm, oldPassword: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label>New Password (minimum 6 characters)</label>
+                    <input
+                      type="password"
+                      minLength={6}
+                      value={pwForm.newPassword}
+                      onChange={e => setPwForm({ ...pwForm, newPassword: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <button type="submit" className="btn btn-primary">Update Password</button>
+                </form>
               </div>
             </>
           )}

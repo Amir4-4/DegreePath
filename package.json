@@ -8,7 +8,9 @@
   "scripts": {
     "install:all": "cd backend && npm install && cd ../frontend && npm install",
     "build": "cd frontend && npm run build",
-    "test": "node --test backend/test/whatif_scenarios.test.js",
+    "test": "node --test backend/test/whatif_scenarios.test.js backend/test/admin_access.test.js",
+    "admin:restore": "node backend/scripts/manage_admin.js --restore",
+    "admin:set-password": "node backend/scripts/manage_admin.js --set-password",
     "start": "node backend/src/server.js",
     "dev:backend": "node backend/src/server.js",
     "dev:frontend": "cd frontend && npx vite"
