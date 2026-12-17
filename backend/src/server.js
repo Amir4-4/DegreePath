@@ -65,6 +65,7 @@ const reportingManager = new ReportingManager(db, authManager, profileManager, d
 
 // ==================== Express App & Portal Endpoints ====================
 const app = express();
+app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json());
 
@@ -87,9 +88,14 @@ const wrap = fn => async (req, res) => {
   }
 };
 
-// Health & Metadata
+// Health & Metadata (Used by Render healthCheckPath: /api/health)
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'DegreePath 12-Service Backend', dbPath: DB_PATH });
+  const row = db.prepare('SELECT 1 AS ok').get();
+  res.json({
+    status: row && row.ok === 1 ? 'ok' : 'degraded',
+    service: 'DegreePath 12-Service Backend',
+    database: 'sqlite-ready'
+  });
 });
 
 // ---------- SS-01 Authentication Routes (FR-01) ----------
@@ -263,6 +269,11 @@ app.get('/api/db/inspect', requireAuth, wrap(req => {
   return { dbPath: DB_PATH, tables, activeTable: valid.table, counts, rows };
 }));
 
+// Return JSON 404 for unknown /api routes instead of SPA index.html
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API endpoint not found' });
+});
+
 // ---------- Serve Static Clickable UI Prototype at /prototype AND Production Frontend ----------
 const protoDir = path.join(__dirname, '..', '..', 'prototype');
 if (fs.existsSync(protoDir)) {
@@ -278,10 +289,11 @@ if (fs.existsSync(frontendDist)) {
   });
 }
 
-const PORT = process.env.PORT || 4000;
+const PORT = Number(process.env.PORT) || 4000;
+const HOST = process.env.HOST || '0.0.0.0';
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`DegreePath Backend listening on http://localhost:${PORT}`);
+  app.listen(PORT, HOST, () => {
+    console.log(`DegreePath Backend listening on http://${HOST}:${PORT}`);
     console.log(`SQLite Database file: ${DB_PATH}`);
   });
 }

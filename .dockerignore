@@ -1,0 +1,14 @@
+.git
+.gitignore
+node_modules
+backend/node_modules
+frontend/node_modules
+frontend/dist
+backend/data/*.sqlite
+backend/data/*.sqlite-wal
+backend/data/*.sqlite-shm
+.env
+.env.*
+npm-debug.log*
+.DS_Store
+README.md
